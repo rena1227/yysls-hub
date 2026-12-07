@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>扶摇录 · 十八档</title>
+<style>
+:root{
+  --paper:#F4EFE4; --paper2:#FFFCF5; --ink:#1E1A15; --ink2:#57503F;
+  --muted:#938875; --red:#A32D27; --red-soft:#F3E2DE;
+  --gold:#8A6A28; --gold-soft:#F6EEDC; --line:#E3D9C6; --line2:#D0C2A8;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65}
+.head{max-width:1240px;margin:0 auto;padding:46px 26px 6px}
+.kicker{color:var(--red);letter-spacing:.42em;font-size:12px;margin-bottom:12px}
+h1{font-family:var(--serif);font-size:42px;font-weight:700;letter-spacing:.1em;line-height:1.25}
+.sub{font-size:13.5px;color:var(--ink2);margin-top:14px;max-width:800px;line-height:1.85}
+.tagline{font-family:var(--serif);font-size:17px;letter-spacing:.14em;color:var(--gold);margin-top:12px;line-height:1.7}
+.sub b{color:var(--red);font-weight:600}
+.stats{display:flex;gap:34px;margin-top:22px;flex-wrap:wrap}
+.stat{font-size:12px;color:var(--muted);line-height:1.2}
+.stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:700;margin-bottom:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 26px 60px}
+.sec{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}
+.sec h2{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.04em}
+.sec span{font-size:11.5px;color:var(--muted)}
+
+.stage{position:relative;display:flex;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper2);margin-bottom:12px;transition:.18s}
+.stage:hover{border-color:var(--line2);box-shadow:0 4px 18px rgba(60,44,20,.07)}
+.side{flex:0 0 118px;display:flex;flex-direction:column;gap:6px;padding-top:2px;border-right:1px dashed var(--line);padding-right:14px}
+.sno{font-size:10.5px;letter-spacing:.22em;color:var(--muted)}
+.sname{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.3;color:var(--ink)}
+.sname.none{font-size:13px;color:var(--muted);font-weight:400;line-height:1.5}
+.srange{font-size:10px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;margin-top:auto;white-space:nowrap;letter-spacing:-.01em}
+.cards{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;min-width:0}
+.lv{position:relative;border:1px solid var(--line);border-radius:9px;padding:9px 11px 10px;background:#FDFAF1;overflow:hidden}
+.lv:hover{border-color:#D9B96A;background:#FBF4E1}
+.lv .ord{font-size:10px;color:var(--muted);letter-spacing:.1em}
+.lv .nm{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.04em;color:var(--ink);margin:1px 0 5px;white-space:nowrap}
+.lv .amt{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--gold);letter-spacing:.02em}
+.lv .bar{position:absolute;left:0;bottom:0;height:2px;background:linear-gradient(90deg,#D9B96A,#A32D27);opacity:.55}
+.lv.big .nm{color:var(--red)}
+.lv .tier{position:absolute;right:8px;top:8px;font-size:9.5px;color:#B08A48;letter-spacing:.08em}
+
+.axisnote{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0 18px;padding-left:134px}
+
+.foot{max-width:1240px;margin:0 auto;padding:16px 26px 50px;font-size:11.5px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line)}
+@media(max-width:1000px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stage{flex-direction:column;gap:10px}
+  .side{flex:none;border-right:0;border-bottom:1px dashed var(--line);padding:0 0 8px;flex-direction:row;align-items:baseline;gap:10px}
+  .srange{margin:0 0 0 auto}
+  .axisnote{padding-left:0}
+}
+@media(max-width:640px){
+  h1{font-size:30px}
+  .head,.wrap,.foot{padding-left:16px;padding-right:16px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv .nm{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="kicker">燕云十六声 · 扶摇录</div>
+  <h1>扶摇录</h1>
+  <div class="tagline">如云之翼，如山之形。海运水击，扶摇上征。</div>
+  <div class="sub">扶摇录按累计充值分<b>五个阶段、十八档</b>，每档一个名字。名字从「衔春泥」一路接到「寄天地」——先是檐下燕泥、庭前绿枝，再是长风雷霆、云霄星辰，最后直上九天。序号「壹贰叁」在<b>每个阶段内重新起算</b>，不是全局累计。</div>
+  <div class="stats">
+    <div class="stat"><b>5</b>阶段</div>
+    <div class="stat"><b>18</b>档位</div>
+    <div class="stat"><b>¥6</b>起档</div>
+    <div class="stat"><b>¥20万</b>满档</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec"><h2>拾级而上</h2><span>每格：档位序号 · 名字 · 累计金额</span></div>
+  <div id="stages"></div>
+  <div class="axisnote"><span>¥6 · 檐下燕泥</span><span>¥20 万 · 寄天地</span></div>
+
+</div>
+
+<div class="foot">
+  数据来自游戏内「扶摇录」礼盒档位截图（共 6 张，逐档核对）。五个阶段名依次为：新燕拂羽、鸣声展翼、风游八方、云举翱翔、动天摩空。金额为累计充值档位，非单次付费。
+</div>
+
+<script>
+const STAGES = [
+  { no: '一', name: '新燕拂羽', range: '¥6 – ¥2,000', items: [
+    ['壹','衔春泥',6], ['贰','栖绿枝',60], ['叁','引流风',128], ['肆','筑金台',288],
+    ['伍','试霜翎',588], ['陆','借长风',1200], ['柒','遏行云',2000]
+  ]},
+  { no: '二', name: '鸣声展翼', range: '¥3,000 – ¥10,000', items: [
+    ['壹','起苍澜',3000], ['贰','凌绝顶',5000], ['叁','惊雷霆',10000]
+  ]},
+  { no: '三', name: '风游八方', range: '¥20,000 – ¥50,000', items: [
+    ['壹','掠云霄',20000], ['贰','朝天阙',30000], ['叁','贯长虹',50000]
+  ]},
+  { no: '四', name: '云举翱翔', range: '¥70,000 – ¥100,000', items: [
+    ['壹','动乾坤',70000], ['贰','千秋铭',100000]
+  ]},
+  { no: '五', name: '动天摩空', range: '¥130,000 – ¥200,000', items: [
+    ['壹','摘星辰',130000], ['贰','游太虚',150000], ['叁','寄天地',200000]
+  ]}
+];
+
+const MAX = 200000;
+const fmt = n => '¥' + n.toLocaleString('en-US');
+
+document.getElementById('stages').innerHTML = STAGES.map(s => {
+  const cards = s.items.map(([ord, nm, amt]) => {
+    const w = Math.max(4, Math.round(Math.log(amt) / Math.log(MAX) * 100));
+    const big = amt >= 100000 ? ' big' : '';
+    return '<div class="lv' + big + '">' +
+      '<div class="ord">' + ord + '</div>' +
+      '<div class="nm">' + nm + '</div>' +
+      '<div class="amt">' + fmt(amt) + '</div>' +
+      '<div class="bar" style="width:' + w + '%"></div>' +
+    '</div>';
+  }).join('');
+  return '<section class="stage">' +
+    '<div class="side">' +
+      '<div class="sno">阶段 ' + s.no + '</div>' +
+      (s.name ? '<div class="sname">' + s.name + '</div>' : '<div class="sname none">名称未标注</div>') +
+      '<div class="srange">' + s.range + '</div>' +
+    '</div>' +
+    '<div class="cards">' + cards + '</div>' +
+  '</section>';
+}).join('');
+
+</script>
+</body>
+</html>

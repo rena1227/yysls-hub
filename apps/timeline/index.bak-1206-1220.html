@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燕云十六声 · 版本时间轴 × 赛季</title>
+<style>
+:root{
+  --color-border-tertiary:#e3e3e6;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f7f7f9;
+  --color-text-primary:#1c1c1f;
+  --color-text-secondary:#54545c;
+  --color-text-tertiary:#8a8a93;
+  --border-radius-md:8px;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 20px 60px;background:#f4f4f6;color:var(--color-text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:940px;margin:0 auto;background:var(--color-background-primary);border:1px solid #e8e8ec;border-radius:14px;padding:26px 30px 30px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sub{font-size:12px;color:var(--color-text-tertiary)}
+.note{font-size:12px;color:var(--color-text-tertiary);line-height:1.6;margin-bottom:16px}
+.note b{color:var(--color-text-secondary)}
+.wrap{position:relative;padding-left:26px}
+.axis{position:absolute;left:8px;top:4px;bottom:4px;width:1px;background:var(--color-border-tertiary)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 182px;column-gap:14px;row-gap:8px;align-items:stretch}
+.item{grid-column:1;position:relative;align-self:start}
+.dot{position:absolute;left:-22px;top:13px;width:9px;height:9px;border-radius:50%;border:2px solid var(--color-background-primary);box-sizing:border-box}
+.card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 12px;background:var(--color-background-primary)}
+.vhead{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.vn{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.lunar{display:inline-block;font-size:10px;line-height:1.2;padding:1px 6px;border-radius:8px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);background:var(--color-background-secondary);white-space:nowrap;vertical-align:1px;font-weight:400}
+.tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:9px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);white-space:nowrap}
+.ulist{margin:6px 0 0 6px;padding-left:12px;border-left:1px solid var(--color-border-tertiary)}
+.urow{display:flex;gap:9px;align-items:baseline;padding:2px 0}
+.uv{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary);background:var(--color-background-secondary);padding:1px 6px;border-radius:4px;text-align:left;white-space:nowrap}
+.ud{font-size:11px;color:var(--color-text-tertiary)}
+.slogan{flex:0 0 132px;width:132px;font-size:12px;color:var(--color-text-primary);letter-spacing:1px;text-align:left;white-space:nowrap}
+.ulink{font-size:11px;text-decoration:none;opacity:.62;transition:opacity .15s}
+.ulink:hover{opacity:1}
+.sep{color:var(--color-text-tertiary);margin:0 1px}
+.sblock{grid-column:2;align-self:stretch;box-sizing:border-box;border:0.5px solid var(--color-border-tertiary);border-left-width:3px;border-radius:6px;background:var(--color-background-secondary);padding:7px 9px;overflow:hidden}
+.sn{font-size:12px;font-weight:600;line-height:1.4}
+.sd{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;line-height:1.35}
+.lane-h{grid-row:1;grid-column:2;font-size:12px;font-weight:600;color:var(--color-text-secondary);letter-spacing:1px;padding-bottom:5px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.acts{display:inline-flex;gap:4px;opacity:0;transition:opacity .15s;vertical-align:middle}
+.vhead:hover .acts,.urow:hover .acts,.sblock:hover .acts{opacity:1}
+.mini{font:inherit;font-size:10px;padding:0 5px;border:0.5px solid var(--color-border-tertiary);border-radius:4px;background:var(--color-background-primary);color:var(--color-text-tertiary);cursor:pointer;white-space:nowrap}
+.mini:hover{border-color:var(--color-text-secondary);color:var(--color-text-primary)}
+.addpanel{margin:18px 0 0;border:0.5px solid var(--color-border-tertiary);border-radius:10px;background:var(--color-background-secondary);overflow:hidden}
+.addhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.addhd:hover{background:rgba(0,0,0,.02)}
+.hint{font-weight:400;font-size:11px;color:var(--color-text-tertiary)}
+.addbody{padding:0 14px 12px}
+.step{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.lv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--color-text-secondary);min-width:62px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--color-text-primary);color:var(--color-background-primary);font-size:10px}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld label{font-size:10px;color:var(--color-text-tertiary)}
+.fld input,.fld select{font:inherit;font-size:12px;padding:5px 7px;border:0.5px solid var(--color-border-tertiary);border-radius:5px;background:var(--color-background-primary);color:var(--color-text-primary);width:100%}
+.fld input:focus,.fld select:focus{outline:2px solid rgba(83,74,183,.3)}
+.btn{font:inherit;font-size:12px;padding:5px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:5px;background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--color-text-secondary)}
+.btn.primary{background:var(--color-text-primary);color:var(--color-background-primary)}
+.btn.cancel{display:none;padding:5px 8px}
+.footrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px}
+.foot{text-align:center;font-size:11px;color:#a7a7ae;margin-top:18px}
+/* 地图大主题板块 */
+.themesec{margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--color-border-tertiary)}
+.themehd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.themetitle{font-size:15px;font-weight:600;color:var(--color-text-primary)}
+.themecnt{font-size:11px;color:var(--color-text-tertiary)}
+.themegroups{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.tgroup{border:0.5px solid var(--color-border-tertiary);border-left:3px solid #B8860B;border-radius:8px;padding:9px 12px;background:var(--color-background-primary)}
+.thead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tname{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.tarrow{font-size:12px;color:var(--color-text-tertiary)}
+.tver{font-size:13px;color:#9A7300;font-weight:500}
+.tinfo{font-size:11px;color:var(--color-text-secondary);margin-top:5px;line-height:1.55}
+.tinfo b{color:var(--color-text-tertiary);font-weight:400}
+.tnote{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;line-height:1.5}
+.tgroup .acts{margin-left:auto}
+.tgroup:hover .acts{opacity:1}
+.themeedit{margin-top:10px;padding:10px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:8px;background:var(--color-background-secondary);display:none}
+@media(max-width:640px){.page{padding:18px 14px}.grid{grid-template-columns:minmax(0,1fr) 120px;column-gap:8px}}
+/* ===== 出图预览 ===== */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 12px;border:1px solid var(--color-border-tertiary);border-radius:8px;background:var(--color-background-secondary)}
+.tools .thint{font-size:11px;color:var(--color-text-tertiary);line-height:1.5}
+.drawer{position:fixed;inset:0;z-index:9999;display:none}
+.drawer.on{display:block}
+.drawer-mask{position:absolute;inset:0;background:rgba(20,18,16,.45)}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(780px,94vw);background:#fff;display:flex;flex-direction:column;box-shadow:-10px 0 34px rgba(0,0,0,.2)}
+.drawer-hd{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--color-border-tertiary)}
+.drawer-hd b{font-size:15px}
+.drawer-hd .hint{margin-right:auto}
+.drawer-opts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.seg{display:inline-flex;border:1px solid var(--color-border-tertiary);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{font:inherit;font-size:12px;border:0;background:transparent;color:var(--color-text-secondary);padding:5px 11px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--color-border-tertiary)}
+.seg button:hover{color:var(--color-text-primary)}
+.seg button.on{background:var(--color-text-primary);color:#fff}
+.drawer-body{flex:1;overflow:auto;padding:16px 18px 26px;background:#fafafa}
+.shot{margin:0 0 18px;border:1px solid var(--color-border-tertiary);border-radius:10px;background:#fff;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;background:#F4EFE4}
+.shot figcaption{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)}
+.shot figcaption b{font-weight:600;color:var(--color-text-primary)}
+.shot figcaption .dim{font-family:var(--font-mono);font-size:11px;color:var(--color-text-tertiary);margin-right:auto}
+.shot-loading{padding:60px 10px;text-align:center;font-size:13px;color:var(--color-text-secondary)}
+.shot-err{padding:30px 12px;font-size:13px;color:#B5322A;line-height:1.7}
+.shot-empty{padding:40px;text-align:center;color:var(--color-text-tertiary)}
+@media(max-width:640px){
+  .drawer-panel{width:100%}
+  .drawer-opts{gap:8px}
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hd">
+    <div style="font-size:18px;font-weight:600;color:var(--color-text-primary)">燕云十六声 · 版本时间轴 × 赛季</div>
+    <div class="sub" id="cnt"></div>
+  </div>
+  <div class="note">主轴为版本（下挂更新公告：八字 · 版本号 · 日期，🔗 为官方公告链接），右侧色块为开服后的赛季跨度，切换日均与对应版本上线日对齐。<b>鼠标悬停</b>任一赛季 / 版本 / 公告即可显示「修改 · 删除」按钮。测试期无赛季，右侧留空。</div>
+
+<div class="tools">
+  <button class="btn primary" id="btnShot">出图预览</button>
+  <span class="thint">把当前数据排成「网站同款」长图：两列 / 单列 / 按赛季分张，可下载 PNG（2x · 3x）。出图只含文字，不含公告链接。</span>
+</div>
+
+
+  <div class="themesec">
+    <div class="themehd">
+      <div class="themetitle">版本名 → 地图大主题</div>
+      <div class="themecnt" id="themecnt"></div>
+    </div>
+    <div class="note" style="margin:4px 0 0">按小红书《燕子大版本的取名艺术》整理：每期大版本用一个诗意名对应其地图主题。<b>鼠标悬停</b>条目可修改 / 删除，底部可新增。</div>
+    <div class="themegroups" id="themegroups"></div>
+    <div class="addpanel" style="margin-top:10px">
+      <div class="addhd" id="maddhd">
+        <span>＋ 地图主题管理 <span class="hint">· 新增 / 修改地图大主题与版本名对应</span></span>
+        <span class="hint" id="mmsg"></span>
+      </div>
+      <div class="addbody" id="mabody" style="display:none">
+        <div class="step" style="border-bottom:0">
+          <span class="lv"><span class="badge">图</span>地图主题</span>
+          <div class="fld" style="width:150px"><label>版本名</label><input id="min_v" placeholder="如：风生水起少年游"></div>
+          <div class="fld" style="width:130px"><label>地图主题名</label><input id="min_n" placeholder="如：江南"></div>
+          <div class="fld" style="width:220px"><label>七言/题词（选填）</label><input id="min_q" placeholder="如：风起于大漠 / 风悬于九霄"></div>
+          <button class="btn primary" id="btnMAdd">＋ 添加主题</button>
+          <button class="btn cancel" id="btnMCancel">取消</button>
+        </div>
+        <div class="footrow">
+          <button class="btn" id="btnMReset">恢复默认主题</button>
+          <button class="btn primary" id="btnSolidM">永久固化到 HTML ↓</button>
+          <span class="hint">编辑已有条目：悬停条目点「修改」，回填到此表单后点「保存修改」</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="wrap">
+    <div class="axis"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="addpanel">
+    <div class="addhd" id="addhd">
+      <span>＋ 三级添加 / 管理 <span class="hint">· 赛季 → 版本 → 公告；悬停元素可修改或删除</span></span>
+      <span class="hint" id="msg"></span>
+    </div>
+    <div class="addbody" id="abody" style="display:none">
+      <div class="step">
+        <span class="lv"><span class="badge">1</span>赛季</span>
+        <div class="fld" style="width:180px"><label>当前赛季（选后下面两级跟随）</label><select id="gsel"></select></div>
+        <div class="fld" style="width:120px"><label>赛季名</label><input id="gin" placeholder="如：无射同鸣"></div>
+        <div class="fld" style="width:140px"><label>日期范围</label><input id="grin" placeholder="27.2.6 – 5.1"></div>
+        <button class="btn primary" id="btnAddG">＋ 添加赛季</button>
+        <button class="btn cancel" id="btnCancelG">取消</button>
+      </div>
+      <div class="step">
+        <span class="lv"><span class="badge">2</span>版本</span>
+        <div class="fld" style="width:180px"><label>当前版本（属于所选赛季）</label><select id="vsel"></select></div>
+        <div class="fld" style="width:130px"><label>版本名</label><input id="vin" placeholder="如：风起云涌"></div>
+        <div class="fld" style="width:140px"><label>备注 / 测试性质</label><input id="vxin" placeholder="选填"></div>
+        <button class="btn primary" id="btnAddV">＋ 添加版本</button>
+        <button class="btn cancel" id="btnCancelV">取消</button>
+      </div>
+      <div class="step" style="border-bottom:0">
+        <span class="lv"><span class="badge">3</span>公告</span>
+        <div class="fld" style="width:90px"><label>版本号</label><input id="uin_v" placeholder="2.9.5B"></div>
+        <div class="fld" style="width:120px"><label>日期</label><input id="uin_d" placeholder="2026.11.20"></div>
+        <div class="fld" style="width:190px"><label>八字标语</label><input id="uin_s" placeholder="四字｜四字"></div>
+        <div class="fld" style="width:230px"><label>公告链接（选填）</label><input id="uin_l" placeholder="https://www.yysls.cn/..."></div>
+        <button class="btn primary" id="btnAddU">＋ 添加公告</button>
+        <button class="btn cancel" id="btnCancelU">取消</button>
+        <span class="hint" id="addTo"></span>
+      </div>
+      <div class="footrow">
+        <button class="btn" id="btnReset">恢复默认</button>
+        <button class="btn" id="btnExp">备份数据 ↓</button>
+        <button class="btn" id="btnImp">导入数据 ↑</button>
+        <button class="btn primary" id="btnSolid">永久固化到 HTML ↓</button>
+        <span class="hint">改动自动存本机浏览器；要点「永久固化到 HTML」下载新文件，才能跨设备 / 刷新永久保留</span>
+      </div>
+    </div>
+  </div>
+<div class="drawer" id="drawer">
+  <div class="drawer-mask" data-closeout="1"></div>
+  <div class="drawer-panel">
+    <div class="drawer-hd">
+      <b>出图预览</b>
+      <span class="hint" id="shotInfo"></span>
+      <button class="btn" data-closeout="1">关闭</button>
+    </div>
+    <div class="drawer-opts">
+      <span class="lv">版式</span>
+      <div class="seg" id="segMode">
+        <button data-mode="two" class="on">两列长图</button>
+        <button data-mode="single">单列长图</button>
+        <button data-mode="each">按赛季分张</button>
+      </div>
+      <span class="lv">清晰度</span>
+      <div class="seg" id="segScale">
+        <button data-scale="2" class="on">2x</button>
+        <button data-scale="3">3x</button>
+      </div>
+      <button class="btn primary" id="btnGen">重新生成</button>
+      <button class="btn" id="btnDlAll">下载全部</button>
+    </div>
+    <div class="drawer-body" id="shotBody"></div>
+  </div>
+</div>
+  <div class="foot">版本名 / 日期 / 八字标语据官网与版本 banner · 赛季据提供资料整理</div>
+</div>
+<script>
+const LV={'黄钟':'农历十一月','大吕':'农历十二月','太簇':'农历正月','夹钟':'农历二月','姑洗':'农历三月','仲吕':'农历四月','蕤宾':'农历五月','林钟':'农历六月','夷则':'农历七月','南吕':'农历八月','无射':'农历九月','应钟':'农历十月'};
+const LVC={'黄钟':'#B8860B','夹钟':'#534AB7','蕤宾':'#0F6E56','南吕':'#C0563F'};
+const K='yy16s_tl_v7';
+let seq=0;
+function uid(){return 'x'+(++seq)+'_'+Math.random().toString(36).slice(2,7)}
+function H(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function lunarOf(n){for(const k in LV){if(String(n).indexOf(k)>=0)return {k,m:LV[k]}}return null}
+function lunarTag(n){const o=lunarOf(n);return o?'<span class="lunar" title="'+o.k+' → '+o.m+'">'+o.m+'</span>':''}
+function autoColor(n){const o=lunarOf(n);return o?(LVC[o.k]||'#6B6B6B'):'#6B6B6B'}
+function normS(s){return String(s||'').trim().replace(/[，,、\s|]+/g,'｜').replace(/｜+/g,'｜').replace(/^｜|｜$/g,'')}
+function esc(t){return H(t).replace(/｜/g,'&nbsp;')}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function U(v,d,s,l){return {id:uid(),v:String(v||'').toUpperCase(),d:d,s:s,l:l||''}}
+function V(n,u,x){return {id:uid(),n:n,x:x||'',u:u}}
+function G(n,r,c,season,vs){return {id:uid(),n:n,r:r,c:c,season:season,vs:vs}}
+function T(n,v,q){return {id:uid(),n:n,v:v,q:q||''}}
+
+// 地图大主题 → 版本名（据小红书《燕子大版本的取名艺术》）
+const MAP_DEFAULT=[
+T('河西','明月照玉门','风起于大漠 / 风悬于九霄 / 风归于朗月'),
+T('不见山','我行山川异','见天机于隐岳 / 见争鸣于绝顶 / 见奔流于回响'),
+T('滹沱','饮马渡秋水',''),
+T('皇宫','宫阙日初升',''),
+T('青州','海岱有朋来',''),
+T('周年庆版本','见奔流于回响','六字版本名'),
+T('江南','风生水起少年游','')
+];
+
+const DEFAULT=[
+G('测试期','无赛季','#5F5E5A',false,[
+  V('蕤宾测试',[U('','2023.6.9 – 6.11','')],'技术性封测 · PC · 约1000人'),
+  V('黄钟测试',[U('','2023.12.15 – 12.22','')],'限量删档 · PC · 1.5万资格'),
+  V('仲吕测试',[U('','2024.5.31 – 6.22','')],'内测'),
+  V('夷则测试',[U('','2024.8.28 – 9.1','')],'限量计费删档 · 双端互通')
+]),
+G('黄钟长鸣','24.12.27 – 25.3.28','#B8860B',true,[
+  V('公测版本',[U('1.0','2024.12.27','重定既定｜天生武侠','https://www.yysls.cn/news/update/20241228/40412_1202742.html')]),
+  V('天地似熔炉',[U('1.2','2025.1.9','开封焕新｜双端共鸣','https://www.yysls.cn/news/update/20250110/40412_1205349.html')]),
+  V('今古同此夜',[U('1.3','2025.1.17','万家一园｜天下同乐','https://www.yysls.cn/news/update/20250121/40412_1207364.html')]),
+  V('新岁望故园',[U('1.4','2025.1.24','新岁启瑞｜共庆韶年','https://www.yysls.cn/news/update/20250123/40412_1209149.html')]),
+  V('灯火暖千家',[
+    U('1.5','2025.2.14','鱼龙夜舞｜星火长明','https://www.yysls.cn/news/update/20250214/40412_1211777.html'),
+    U('1.5.5','2025.2.28','酒染朔漠｜春新万家','https://www.yysls.cn/news/update/20250228/40412_1215112.html')
+  ]),
+  V('暖风竞遨游',[
+    U('1.6','2025.3.14','云旗猎猎｜百业将兴','https://www.yysls.cn/news/update/20250313/40412_1218779.html'),
+    U('1.6.5','2025.3.21','江湖侠奥｜八方竞鸣','https://www.yysls.cn/news/update/20250321/40412_1220794.html')
+  ])
+]),
+G('夹钟并作','25.3.28 – 6.20','#534AB7',true,[
+  V('明月照玉门',[
+    U('1.7','2025.3.28','长风万里｜吹度玉门','https://www.yysls.cn/news/update/20250328/40412_1223093.html'),
+    U('1.7.5A','2025.4.3','念吾一身｜遥望长安','https://www.yysls.cn/news/update/20250403/40412_1224636.html'),
+    U('1.7.5B','2025.4.11','箫渡春风｜战砺群侠','https://www.yysls.cn/news/update/20250411/40412_1226559.html')
+  ]),
+  V('南风知昼暖',[
+    U('1.8','2025.4.25','万物萌荫｜沐雨闲游','https://www.yysls.cn/news/update/20250425/40412_1230241.html'),
+    U('1.8.5A','2025.5.9','荷风催暑｜共拓侠声','https://www.yysls.cn/news/update/20250509/40412_1233182.html')
+  ]),
+  V('悠悠凉州彻',[
+    U('1.8.5B','2025.5.16','倾杯对月｜雪满凉州','https://www.yysls.cn/news/update/20250515/40412_1234281.html'),
+    U('1.8.5C','2025.5.23','午风清暑｜仲夏祈安','https://www.yysls.cn/news/update/20250521/40412_1235887.html'),
+    U('1.8.5D','2025.5.30','千峰度厄｜卧佛心中','https://www.yysls.cn/news/update/20250528/40412_1237336.html'),
+    U('1.9.0A','2025.6.6','置月怀袖｜歌舞同樽','https://www.yysls.cn/news/update/20250605/40412_1238780.html')
+  ])
+]),
+G('蕤宾同音','25.6.20 – 9.26','#0F6E56',true,[
+  V('关头万里春',[
+    U('1.9.0B','2025.6.20','长夜无声｜风诵故城','https://www.yysls.cn/news/update/20250619/40412_1241548.html'),
+    U('1.9.0C','2025.7.11','伏蛰点夏｜尘上行舟','https://www.yysls.cn/news/update/20250710/40412_1246349.html')
+  ]),
+  V('君自故乡来',[
+    U('1.9.5A','2025.7.25','炽夏千藏｜玄机破浪','https://www.yysls.cn/news/update/20250724/40412_1249411.html'),
+    U('1.9.5B','2025.8.8','竹簟枕月｜夏夜未央','https://www.yysls.cn/news/update/20250807/40412_1252389.html'),
+    U('1.9.5C','2025.8.15','荷香销夏｜竹露分凉','https://www.yysls.cn/news/update/20250814/40412_1253743.html')
+  ]),
+  V('流水向秦川',[
+    U('1.9.5D','2025.8.29','川行八百｜风寄四时','https://www.yysls.cn/news/update/20250828/40412_1256432.html'),
+    U('1.9.5E','2025.9.12','凉秋结露｜待砺新行','https://www.yysls.cn/news/update/20250911/40412_1258817.html')
+  ])
+]),
+G('南吕传响','25.9.26 – 12.27','#C0563F',true,[
+  V('我行山川异',[U('2.0','2025.9.26','山不见我｜我自见山','https://www.yysls.cn/news/update/20250926/40412_1261669.html')]),
+  V('浮云万里身',[U('2.1','2025.10.24','浮云朝露｜继之者谁','https://www.yysls.cn/news/update/20251023/40412_1266644.html')]),
+  V('古今同此月',[U('2.1.5','2025.10.31','中宵见月｜今古同辉','https://www.yysls.cn/news/update/20251031/40412_1268055.html')]),
+  V('纵意戏九天',[U('2.2','2025.11.7','意气扬威｜乐舞蹁跹','https://www.yysls.cn/news/update/20251106/40412_1269452.html')]),
+  V('谁共入云飞',[
+    U('2.2.5A','2025.11.21','星垂平野｜山月正酣','https://www.yysls.cn/news/update/20251121/40412_1272392.html'),
+    U('2.2.5B','2025.12.5','凌云之上｜灿然星陈','https://www.yysls.cn/news/update/20251204/40412_1274687.html'),
+    U('2.2.5C','2025.12.12','游衍千机｜探幽破阵','https://www.yysls.cn/news/update/20251211/40412_1275966.html')
+  ])
+]),
+G('黄钟正响','25.12.27 – 26.3.27','#B8860B',true,[
+  V('饮马渡秋水',[
+    U('2.3','2025.12.27','有幸与君｜侠路相逢','https://www.yysls.cn/news/update/20251227/40412_1278918.html'),
+    U('2.3.5','2026.1.9','蛇蝎影外｜风雨声中','https://www.yysls.cn/news/update/20260108/40412_1280828.html')
+  ]),
+  V('北风吹蒹葭',[U('2.4','2026.1.30','别日何易｜会日何难','https://www.yysls.cn/news/update/20260129/40412_1284371.html')]),
+  V('宫阙日初升',[U('2.4.5','2026.2.6','云涌金殿｜御苑听风','https://www.yysls.cn/news/update/20260206/40412_1285775.html')]),
+  V('侠情满此宵',[
+    U('2.5','2026.2.27','灯彻元夜｜义助芸生','https://www.yysls.cn/news/update/20260227/40412_1288482.html'),
+    U('2.5.5A','2026.3.13','恩仇入庙｜大道朝天','https://www.yysls.cn/news/update/20260312/40412_1290804.html')
+  ])
+]),
+G('夹钟奏雅','26.3.27 – 6.26','#534AB7',true,[
+  V('暖阳游春郊',[
+    U('2.5.5B','2026.3.27','丽日元启｜年芳在斯','https://www.yysls.cn/news/update/20260327/40412_1293253.html'),
+    U('2.5.5C','2026.4.10','千檐蔽浪｜万厦同春','https://www.yysls.cn/news/update/20260410/40412_1295417.html')
+  ]),
+  V('海岱有朋来',[
+    U('2.6.0A','2026.4.24','岱宗揖客｜泰河开筵','https://www.yysls.cn/news/update/20260424/40412_1297631.html'),
+    U('2.6.0B','2026.5.8','踏鼓摇扇｜且沐春深','https://www.yysls.cn/news/update/20260508/40412_1299459.html')
+  ]),
+  V('千秋同襟抱',[
+    U('2.6.5A','2026.5.29','文心可鉴｜知己长存','https://www.yysls.cn/news/update/20260529/40412_1302180.html'),
+    U('2.6.5B','2026.6.12','文争奇思｜武竞绝艺','https://www.yysls.cn/news/update/20260612/40412_1304017.html')
+  ])
+]),
+G('蕤宾叠奏','26.6.26 – 9.24','#0F6E56',true,[
+  V('陌上花正好',[
+    U('2.7.0A','2026.6.26','乘风行舟｜从我追游','https://www.yysls.cn/news/update/20260626/40412_1305722.html'),
+    U('2.7.0B','2026.7.10','一江烟水｜几处闲情','https://www.yysls.cn/news/update/20260710/40412_1307203.html'),
+    U('2.7.5A','2026.7.24','清风柳岸｜丽日芳洲','https://www.yysls.cn/news/update/20260724/40412_1308961.html'),
+    U('2.7.5B','2026.8.7','澹荡清风｜悠扬怀抱','https://www.yysls.cn/news/update/20260807/40412_1310473.html'),
+    U('2.7.5C','2026.8.14','飘飘秋夕｜皓皓秋辉','https://www.yysls.cn/news/update/20260814/40412_1311059.html')
+  ]),
+  V('芳草意留人',[
+    U('2.8.0A','2026.8.28','游心无垠｜远思长想','https://www.yysls.cn/news/update/20260828/40412_1312486.html'),
+    U('2.8.0B','2026.9.10','白露沾衣｜明月待人','https://www.yysls.cn/news/update/20260910/40412_1313540.html')
+  ])
+]),
+G('南吕相和','26.9.24 – 今','#C0563F',true,[
+  V('平澜起风波',[U('2.8.5','2026.9.24','山雨欲来｜落叶知秋','https://www.yysls.cn/news/update/20260924/40412_1314982.html')]),
+  V('长乐夜未央',[
+    U('2.9.0','2026.10.23','销骨生欢｜来饲贪肠','https://www.yysls.cn/news/update/20261023/40412_1317532.html'),
+    U('2.9.0B','2026.10.30','天地吟思｜烟霞醉魂','https://www.yysls.cn/news/update/20261030/40412_1318171.html'),
+    U('2.9.5A','2026.11.6','人间浮幻｜哀乐何情','https://www.yysls.cn/news/update/20261106/40412_1318985.html')
+  ]),
+  V('清秋乐游原',[
+    U('2.9.5B','2026.11.27','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261127/40412_1321209.html')
+  ])
+]),
+];
+
+let DATA=[],selG=null,selV=null,edit={g:null,v:null,u:null};
+// === 地图大主题（独立存储）===
+const MK='yy16s_maps_v2';
+let MAPS=[],editM=null;
+function saveM(){try{localStorage.setItem(MK,JSON.stringify(MAPS))}catch(e){}}
+function loadM(){try{const j=JSON.parse(localStorage.getItem(MK)||'null');return Array.isArray(j)&&j.length?j:null}catch(e){return null}}
+function findT(id){return MAPS.find(t=>t.id===id)||null}
+function renderThemes(){
+  const el=document.getElementById('themegroups');
+  el.innerHTML=MAPS.map(t=>'<div class="tgroup">'
+    +'<div class="thead"><span class="tname">'+H(t.v)+'</span><span class="tarrow">→</span><span class="tver">'+H(t.n)+'</span>'
+    +'<span class="acts"><button class="mini" data-editm="'+t.id+'">修改</button><button class="mini" data-delm="'+t.id+'">删除</button></span></div>'
+    +(t.q?'<div class="tnote">'+H(t.q)+'</div>':'')
+    +'</div>').join('')||'<div class="note">暂无地图主题，点下方添加。</div>';
+  document.getElementById('themecnt').textContent=MAPS.length+' 个地图主题';
+}
+function mmsg(t){const m=document.getElementById('mmsg');m.textContent=t;clearTimeout(mmsg.t);mmsg.t=setTimeout(()=>m.textContent='',3500)}
+function setMForm(editing){document.getElementById('btnMAdd').textContent=editing?'保存修改':'＋ 添加主题';document.getElementById('btnMCancel').style.display=editing?'inline-block':'none'}
+function clearM(){editM=null;setMForm(false);['min_n','min_v','min_q'].forEach(k=>document.getElementById(k).value='')}
+function operateM(){
+  if(editM){const t=findT(editM);if(t){
+    t.n=document.getElementById('min_n').value.trim()||t.n;
+    t.v=document.getElementById('min_v').value.trim()||t.v;
+    t.q=document.getElementById('min_q').value.trim();mmsg('已修改地图主题');
+  }clearM();saveM();renderThemes();return}
+  const n=document.getElementById('min_n').value.trim(),v=document.getElementById('min_v').value.trim();
+  if(!n||!v){mmsg('请填写地图主题名与对应版本名');return}
+  MAPS.push(T(n,v,document.getElementById('min_q').value.trim()));
+  document.getElementById('min_n').value='';document.getElementById('min_v').value='';document.getElementById('min_q').value='';
+  saveM();renderThemes();mmsg('已添加：'+v+' → '+n);
+}
+function startEditM(id){
+  const t=findT(id);if(!t)return;clearM();editM=id;
+  document.getElementById('min_n').value=t.n;
+  document.getElementById('min_v').value=t.v;
+  document.getElementById('min_q').value=t.q||'';
+  setMForm(true);
+  document.getElementById('mabody').style.display='';
+  document.getElementById('min_n').focus();
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(DATA))}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(K)||'null');return Array.isArray(j)&&j.length?j:null}catch(e){return null}}
+function findG(id){return DATA.find(g=>g.id===id)||null}
+function findV(id){for(const g of DATA){const v=g.vs.find(x=>x.id===id);if(v)return {g,v}}return null}
+function findU(id){for(const g of DATA)for(const v of g.vs){const u=v.u.find(x=>x.id===id);if(u)return {g,v,u}}return null}
+function normalizeSel(){
+  if(!findG(selG))selG=DATA.length?DATA[DATA.length-1].id:null;
+  const g=findG(selG);
+  if(!g||!g.vs.some(v=>v.id===selV))selV=(g&&g.vs.length)?g.vs[g.vs.length-1].id:null;
+}
+function rowActs(level,id){
+  return '<span class="acts"><button class="mini" data-edit'+level+'="'+id+'">修改</button><button class="mini" data-del'+level+'="'+id+'">删除</button></span>';
+}
+function render(){
+  let row=2,h='<div class="lane-h">赛季（开服后）</div>',nv=0,nu=0;
+  const rows=[];
+  DATA.forEach(g=>{
+    g.vs.forEach(v=>{
+      rows.push({g:g,v:v,row:row});
+      nv++;
+      h+='<div class="item" style="grid-row:'+row+'"><span class="dot" style="background:'+(g.c||'#6B6B6B')+'"></span><div class="card" style="border-left:2px solid '+(g.c||'#6B6B6B')+'"><div class="vhead"><span class="vn">'+H(v.n)+'</span>'+lunarTag(v.n)+(v.x?'<span class="tag">'+H(v.x)+'</span>':'')+rowActs('v',v.id)+'</div><div class="ulist">';
+      v.u.forEach(u=>{
+        nu++;
+        h+='<div class="urow">'+(u.s?'<span class="slogan">'+esc(u.s)+'</span>':'')+(u.v?'<span class="uv">'+H(u.v)+'</span>':'')+(u.d?'<span class="ud">'+H(u.d)+'</span>':'')+(u.l?'<a class="ulink" href="'+H(u.l)+'" target="_blank" rel="noopener" title="查看官方更新公告">🔗</a>':'')+rowActs('u',u.id)+'</div>';
+      });
+      h+='</div></div></div>';row++;
+    });
+  });
+  DATA.forEach(g=>{
+    const rs=rows.filter(r=>r.g.id===g.id);if(!rs.length||!g.season)return;
+    const r1=rs[0].row,r2=rs[rs.length-1].row;
+    h+='<div class="sblock" style="grid-row:'+r1+' / '+(r2+1)+';border-left-color:'+(g.c||'#6B6B6B')+'"><div class="sn" style="color:'+(g.c||'#6B6B6B')+'">'+H(g.n)+' '+lunarTag(g.n)+'</div><div class="sd">'+H(g.r||'')+'</div>'+rowActs('g',g.id)+'</div>';
+  });
+  document.getElementById('grid').innerHTML=h;
+  document.getElementById('cnt').textContent=DATA.length+' 分组 · '+nv+' 版本 · '+nu+' 条公告';
+  renderSelects();
+}
+function renderSelects(){
+  const gs=document.getElementById('gsel'),vs=document.getElementById('vsel');
+  gs.innerHTML=DATA.map(g=>'<option value="'+g.id+'">'+H(g.n)+'</option>').join('')||'<option value="">（无赛季）</option>';
+  if(selG&&findG(selG))gs.value=selG;
+  const g=findG(selG);
+  vs.innerHTML=(g&&g.vs.length)?g.vs.map(v=>'<option value="'+v.id+'">'+H(v.n)+'</option>').join(''):'<option value="">（无版本）</option>';
+  if(selV&&g&&g.vs.some(v=>v.id===selV))vs.value=selV;
+  const f=findV(selV);
+  document.getElementById('addTo').textContent=f?('目标：'+f.g.n+' / '+f.v.n):'请先选择赛季与版本';
+}
+function msg(t){const m=document.getElementById('msg');m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>m.textContent='',3500)}
+function setBtn(level,editing){
+  const b=document.getElementById('btnAdd'+level),c=document.getElementById('btnCancel'+level);
+  b.textContent=editing?'保存修改':('＋ 添加'+({G:'赛季',V:'版本',U:'公告'}[level]));
+  c.style.display=editing?'inline-block':'none';
+}
+function clearEdit(){
+  edit={g:null,v:null,u:null};
+  ['G','V','U'].forEach(l=>setBtn(l,false));
+  ['gin','grin','vin','vxin','uin_v','uin_d','uin_s','uin_l'].forEach(k=>document.getElementById(k).value='');
+}
+function saveEdit(){
+  if(edit.g){const g=findG(edit.g);if(g){g.n=document.getElementById('gin').value.trim()||g.n;g.r=document.getElementById('grin').value.trim()||g.r;g.c=autoColor(g.n);msg('已修改赛季：'+g.n)}clearEdit();}
+  else if(edit.v){const f=findV(edit.v);if(f){f.v.n=document.getElementById('vin').value.trim()||f.v.n;f.v.x=document.getElementById('vxin').value.trim();msg('已修改版本：'+f.v.n)}clearEdit();}
+  else if(edit.u){const f=findU(edit.u);if(f){f.u.v=String(document.getElementById('uin_v').value.trim()).toUpperCase();f.u.d=document.getElementById('uin_d').value.trim()||'待定';f.u.s=normS(document.getElementById('uin_s').value);f.u.l=document.getElementById('uin_l').value.trim();msg('已修改公告')}clearEdit();}
+  save();render();return true;
+}
+function operateG(){
+  if(edit.g)return saveEdit();
+  const n=document.getElementById('gin').value.trim();if(!n){msg('请填写赛季名');return}
+  const g=G(n,document.getElementById('grin').value.trim()||'—',autoColor(n),true,[]);
+  DATA.push(g);selG=g.id;selV=null;
+  document.getElementById('gin').value='';document.getElementById('grin').value='';
+  save();render();msg('已添加赛季：'+n);
+}
+function operateV(){
+  if(edit.v)return saveEdit();
+  const g=findG(selG);if(!g){msg('请先选择赛季');return}
+  const n=document.getElementById('vin').value.trim();if(!n){msg('请填写版本名');return}
+  const v=V(n,[],document.getElementById('vxin').value.trim());
+  g.vs.push(v);selV=v.id;
+  document.getElementById('vin').value='';document.getElementById('vxin').value='';
+  save();render();msg('已添加版本：'+n);
+}
+function operateU(){
+  if(edit.u)return saveEdit();
+  const f=findV(selV);if(!f){msg('请先选择版本');return}
+  const v=document.getElementById('uin_v').value.trim(),d=document.getElementById('uin_d').value.trim(),s=normS(document.getElementById('uin_s').value);
+  if(!v&&!d&&!s){msg('请填写公告内容');return}
+  f.v.u.push(U(v,d||'待定',s,document.getElementById('uin_l').value.trim()));
+  document.getElementById('uin_v').value='';document.getElementById('uin_d').value='';document.getElementById('uin_s').value='';document.getElementById('uin_l').value='';
+  save();render();msg('已添加公告到：'+f.g.n+' / '+f.v.n);
+}
+function startEditG(id){
+  const g=findG(id);if(!g)return;clearEdit();edit.g=id;
+  document.getElementById('gin').value=g.n;document.getElementById('grin').value=(g.r==='—'?'':g.r);
+  selG=id;selV=g.vs.length?g.vs[g.vs.length-1].id:null;setBtn('G',true);renderSelects();
+}
+function startEditV(id){
+  const f=findV(id);if(!f)return;clearEdit();edit.v=id;
+  document.getElementById('vin').value=f.v.n;document.getElementById('vxin').value=f.v.x;
+  selG=f.g.id;selV=id;setBtn('V',true);renderSelects();
+}
+function startEditU(id){
+  const f=findU(id);if(!f)return;clearEdit();edit.u=id;
+  document.getElementById('uin_v').value=f.u.v;document.getElementById('uin_d').value=f.u.d;document.getElementById('uin_s').value=f.u.s.replace(/｜/g,'，');document.getElementById('uin_l').value=f.u.l||'';
+  selG=f.g.id;selV=f.v.id;setBtn('U',true);renderSelects();
+}
+function exportData(){
+  const payload={timeline:DATA,maps:MAPS};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='燕云时间轴数据_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  msg('已导出数据备份（含地图主题）');
+}
+function importData(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+  inp.onchange=()=>{
+    const f=inp.files&&inp.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const j=JSON.parse(r.result);let hasMaps=false;
+        if(Array.isArray(j)){DATA=j}
+        else if(j&&Array.isArray(j.timeline)){
+          DATA=j.timeline;
+          if(Array.isArray(j.maps)&&j.maps.length){MAPS=j.maps;saveM();renderThemes();hasMaps=true}
+        } else throw 0;
+        clearEdit();normalizeSel();save();render();
+        msg('已导入 '+DATA.length+' 个分组'+(hasMaps?'（含 '+MAPS.length+' 个地图主题）':''));
+      }catch(e){msg('导入失败：文件格式错误')}
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+document.getElementById('addhd').addEventListener('click',()=>{const b=document.getElementById('abody');b.style.display=b.style.display==='none'?'':'none'});
+document.getElementById('gsel').addEventListener('change',e=>{selG=e.target.value;const g=findG(selG);selV=(g&&g.vs.length)?g.vs[g.vs.length-1].id:null;renderSelects()});
+document.getElementById('vsel').addEventListener('change',e=>{selV=e.target.value;renderSelects()});
+document.getElementById('btnAddG').addEventListener('click',operateG);
+document.getElementById('btnAddV').addEventListener('click',operateV);
+document.getElementById('btnAddU').addEventListener('click',operateU);
+['G','V','U'].forEach(l=>document.getElementById('btnCancel'+l).addEventListener('click',()=>{clearEdit();msg('已取消修改')}));
+document.getElementById('btnExp').addEventListener('click',exportData);
+document.getElementById('btnImp').addEventListener('click',importData);
+// === 永久固化：把当前数据写进 HTML 源码，下载新文件 ===
+function solidify(){
+  const safe=s=>s.replace(/<\/script/gi,'<\\/script');
+  const build=src=>{
+    const dLit=safe(JSON.stringify(DATA,null,1)),mLit=safe(JSON.stringify(MAPS,null,1));
+    const reD=/const DEFAULT=\[[\s\S]*?\n\];/,reM=/const MAP_DEFAULT=\[[\s\S]*?\n\];/;
+    if(!reD.test(src)||!reM.test(src))return null;
+    const salt=Date.now().toString(36);
+    let out=src.replace(reD,'const DEFAULT='+dLit+';').replace(reM,'const MAP_DEFAULT='+mLit+';')
+      .replace(/const K='yy16s_tl_v7';/,'const K=\'yy16s_tl_'+salt+'\';')
+      .replace(/const MK='yy16s_maps_v2';/,'const MK=\'yy16s_maps_'+salt+'\';');
+    return out;
+  };
+  const done=out=>{
+    if(!out){const t='固化失败：未找到数据定义块';msg(t);mmsg(t);return}
+    const blob=new Blob([out],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='燕云十六声版本时间轴_'+new Date().toISOString().slice(0,10)+'.html';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const t='已固化：'+DATA.length+' 分组 / '+MAPS.length+' 主题已写入源码，请用新文件替换旧文件';
+    msg(t);mmsg(t);
+  };
+  fetch(location.href).then(r=>r.text()).then(t=>done(build(t)))
+    .catch(()=>done(build(document.documentElement.outerHTML)));
+}
+document.getElementById('btnSolid').addEventListener('click',solidify);
+document.getElementById('btnSolidM').addEventListener('click',solidify);
+let armed=false;
+document.getElementById('btnReset').addEventListener('click',function(){
+  if(!armed){armed=true;this.textContent='再次点击确认清空';setTimeout(()=>{armed=false;document.getElementById('btnReset').textContent='恢复默认'},3000);return}
+  DATA=clone(DEFAULT);armed=false;this.textContent='恢复默认';clearEdit();selG=DATA.length?DATA[DATA.length-1].id:null;selV=null;normalizeSel();save();render();msg('已恢复默认内容');
+});
+document.addEventListener('click',ev=>{
+  const t=ev.target,d=t.dataset||{};
+  if(d.editg){startEditG(d.editg);return}
+  if(d.editv){startEditV(d.editv);return}
+  if(d.editu){startEditU(d.editu);return}
+  if(d.delg){DATA=DATA.filter(g=>g.id!==d.delg);clearEdit();normalizeSel();save();render();msg('已删除赛季');return}
+  if(d.delv){const f=findV(d.delv);if(f){f.g.vs=f.g.vs.filter(x=>x.id!==d.delv);clearEdit();normalizeSel();save();render();msg('已删除版本')}return}
+  if(d.delu){const f=findU(d.delu);if(f){f.v.u=f.v.u.filter(x=>x.id!==d.delu);clearEdit();save();render();msg('已删除公告')}return}
+  if(d.editm){startEditM(d.editm);return}
+  if(d.delm){MAPS=MAPS.filter(t=>t.id!==d.delm);clearM();saveM();renderThemes();mmsg('已删除地图主题');return}
+});
+document.getElementById('maddhd').addEventListener('click',()=>{const b=document.getElementById('mabody');b.style.display=b.style.display==='none'?'':'none'});
+document.getElementById('btnMAdd').addEventListener('click',operateM);
+document.getElementById('btnMCancel').addEventListener('click',()=>{clearM();mmsg('已取消修改')});
+let armedM=false;
+document.getElementById('btnMReset').addEventListener('click',function(){
+  if(!armedM){armedM=true;this.textContent='再次点击确认恢复';setTimeout(()=>{armedM=false;document.getElementById('btnMReset').textContent='恢复默认主题'},3000);return}
+  MAPS=clone(MAP_DEFAULT);armedM=false;this.textContent='恢复默认主题';clearM();saveM();renderThemes();mmsg('已恢复默认地图主题');
+});
+DATA=load()||clone(DEFAULT);
+// 迁移：本地已有旧数据时补入 2.9.5B「清秋乐游原」公告（按公告链接判重，避免重复添加）
+(function(){
+  const LINK='https://www.yysls.cn/news/update/20261127/40412_1321209.html';
+  if(DATA.some(g=>g.vs.some(v=>v.u.some(u=>u.l===LINK))))return;
+  let g=DATA.find(x=>x.n==='南吕相和')||DATA[DATA.length-1];
+  if(!g)return;
+  let v=g.vs.find(x=>x.n==='清秋乐游原');
+  if(!v){v=V('清秋乐游原',[],'');g.vs.push(v)}
+  v.u.push(U('2.9.5B','2026.11.27','秋风霁日｜相伴远游',LINK));
+  save();
+})();
+selG=DATA.length?DATA[DATA.length-1].id:null;
+normalizeSel();render();
+MAPS=loadM()||clone(MAP_DEFAULT);
+// 顺序规则：保持现有顺序不变，新增主题一律追加到列表末尾（不再强制把「江南」放到最后）
+clearM();renderThemes();
+
+/* ==================== 出图预览（网站同款长图） ==================== */
+const POSTER_CSS = `
+.poster{width:1160px;background:#F4EFE4;color:#1E1A15;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.poster *{box-sizing:border-box;margin:0;padding:0}
+.poster .pg{padding:46px 50px 54px}
+.poster .phd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:3px solid #1E1A15;padding-bottom:18px;margin-bottom:12px}
+.poster .phd h1{font-size:46px;letter-spacing:2px;font-weight:800;line-height:1.16}
+.poster .pmeta{font-size:18px;color:#6A5E4F;padding-bottom:6px;white-space:nowrap}
+.poster .psub{font-size:15px;color:#8A7C66;margin:0 0 24px;letter-spacing:.4px;line-height:1.6}
+.poster .blk{font-size:19px;font-weight:700;color:#6A5E4F;margin:26px 0 14px;display:flex;align-items:center;gap:10px}
+.poster .blk::before{content:"";width:6px;height:22px;background:#B5322A;border-radius:3px}
+.poster .blkhint{font-size:12px;font-weight:400;color:#A99A80;letter-spacing:0}
+.poster .tests{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.poster .tcard{background:#FBF7EE;border:1px solid #E6DCC8;border-radius:10px;padding:12px 14px}
+.poster .tn{font-size:17px;font-weight:800;color:#3E382E}
+.poster .td{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#9A8C74;margin-top:4px}
+.poster .tx{font-size:12.5px;color:#6A5E4F;margin-top:6px;line-height:1.45}
+.poster .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.poster .cols.one{grid-template-columns:1fr}
+.poster .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.poster .season{background:#FBF7EE;border:1px solid #E6DCC8;border-left:6px solid var(--sc,#B8860B);border-radius:10px;padding:14px 16px;box-shadow:0 2px 8px rgba(80,60,20,.05)}
+.poster .shead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px dashed #E0D5BE;padding-bottom:8px;margin-bottom:6px}
+.poster .sname{font-size:19px;font-weight:800;letter-spacing:1px;color:#1E1A15}
+.poster .sname small{font-size:11px;font-weight:400;color:#9A8C74;margin-left:6px;letter-spacing:0}
+.poster .srange{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#9A8C74;white-space:nowrap}
+.poster .ver{padding:7px 0;border-bottom:1px dashed #EFE6D4}
+.poster .ver:last-child{border-bottom:0}
+.poster .vhead{display:flex;align-items:baseline;gap:8px}
+.poster .vname{font-size:16px;font-weight:800;color:#B5322A;letter-spacing:.4px}
+.poster .vtag{font-size:10px;color:#9A8C74;border:1px solid #E6DCC8;border-radius:8px;padding:0 6px}
+.poster .ups{margin-top:4px}
+.poster .upd{display:grid;grid-template-columns:1fr 70px 78px;gap:8px;align-items:baseline;padding:2.5px 0}
+.poster .slogan{font-size:13.5px;color:#3E382E;letter-spacing:.4px;white-space:nowrap;overflow:hidden}
+.poster .uv{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#3E382E;background:#F1EADD;padding:1px 6px;border-radius:4px;text-align:center}
+.poster .ud{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#9A8C74;text-align:right;white-space:nowrap}
+.poster .theme{background:#FBF7EE;border:1px solid #E6DCC8;border-radius:10px;padding:16px 18px 8px;box-shadow:0 2px 8px rgba(80,60,20,.05)}
+.poster .tnote2{font-size:12.5px;color:#9A8C74;line-height:1.5;margin-bottom:8px}
+.poster .trow{display:grid;grid-template-columns:104px 150px 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #E8DFCE}
+.poster .trow:last-child{border-bottom:0}
+.poster .tmap{font-size:14px;font-weight:800;color:#6A5E4F;background:#F1EADD;border-radius:6px;padding:3px 8px;text-align:center}
+.poster .tver{font-size:17px;font-weight:800;color:#B5322A;letter-spacing:.5px}
+.poster .tq{font-size:12.5px;color:#8A7C66;line-height:1.5}
+.poster .pfoot{text-align:center;font-size:12.5px;color:#A99A80;margin-top:28px;border-top:1px dashed #D9CCB2;padding-top:18px}
+.poster.narrow{width:760px}
+.poster.narrow .pg{padding:38px 40px 44px}
+.poster.narrow .phd h1{font-size:34px}
+.poster.narrow .pmeta{font-size:15px}
+.poster.narrow .cols{grid-template-columns:1fr}
+.poster.narrow .tests{grid-template-columns:repeat(2,1fr)}
+`;
+
+var outMode = 'two', outScale = 2, outItems = [];
+
+function pLunarSmall(name) {
+  const o = lunarOf(name);
+  return o ? '<small>' + H(o.m) + '</small>' : '';
+}
+function pSeason(g) {
+  const vers = (g.vs || []).map(function (v) {
+    const ups = (v.u || []).map(function (u) {
+      return '<div class="upd">' +
+        '<span class="slogan">' + H(String(u.s || '').replace(/\s*[｜|]\s*/g, ' ')) + '</span>' +
+        '<span class="uv">' + H(u.v || '—') + '</span>' +
+        '<span class="ud">' + H(u.d || '') + '</span></div>';
+    }).join('');
+    return '<div class="ver"><div class="vhead"><span class="vname">' + H(v.n) + '</span>' +
+      (v.x ? '<span class="vtag">' + H(v.x) + '</span>' : '') + '</div>' +
+      '<div class="ups">' + (ups || '<div class="upd"><span class="slogan" style="color:#9A8C74">暂无公告</span></div>') + '</div></div>';
+  }).join('');
+  return '<section class="season" style="--sc:' + (g.c || '#6B6B6B') + '">' +
+    '<div class="shead"><div class="sname">' + H(g.n) + pLunarSmall(g.n) + '</div>' +
+    '<div class="srange">' + H(g.r || '') + '</div></div>' +
+    '<div class="sbody">' + vers + '</div></section>';
+}
+function pTests(groups) {
+  const cards = [];
+  (groups || []).forEach(function (g) {
+    (g.vs || []).forEach(function (v) {
+      cards.push('<div class="tcard"><div class="tn">' + H(v.n) + '</div>' +
+        '<div class="td">' + H((v.u[0] || {}).d || '') + '</div>' +
+        (v.x ? '<div class="tx">' + H(v.x) + '</div>' : '') + '</div>');
+    });
+  });
+  return '<div class="tests">' + cards.join('') + '</div>';
+}
+function pThemes() {
+  if (!MAPS || !MAPS.length) return '';
+  return '<div class="theme"><div class="blk" style="margin:0 0 12px">版本名 → 地图大主题</div>' +
+    '<div class="tnote2">据《燕子大版本的取名艺术》整理 · 每期大版本用一个诗意名对应其地图主题</div>' +
+    MAPS.map(function (t) {
+      const q = String(t.q || '').split(/\s*\/\s*/).filter(Boolean).map(H).join('<br/>');
+      return '<div class="trow"><div class="tmap">' + H(t.n) + '</div>' +
+        '<div class="tver">' + H(t.v) + '</div><div class="tq">' + (q || '') + '</div></div>';
+    }).join('') + '</div>';
+}
+function outCount(groups) {
+  let v = 0, u = 0;
+  (groups || []).forEach(function (g) {
+    (g.vs || []).forEach(function (x) { v++; u += (x.u || []).length; });
+  });
+  return { v: v, u: u };
+}
+function outRange(groups) {
+  const ds = [];
+  (groups || []).forEach(function (g) {
+    (g.vs || []).forEach(function (v) {
+      (v.u || []).forEach(function (u) {
+        if (u.d) ds.push(String(u.d).split(/[–—~]/)[0].trim());
+      });
+    });
+  });
+  return ds.length ? ds[0] + ' → ' + ds[ds.length - 1] : '';
+}
+function posterHTML(opt) {
+  const narrow = !!opt.narrow;
+  let body = '';
+  if (opt.tests && opt.tests.length) {
+    if (opt.testsTitle !== false) body += '<div class="blk">测试期 · 无赛季</div>';
+    body += pTests(opt.tests);
+  }
+  if (opt.seasons && opt.seasons.length) {
+    if (!narrow && opt.seasons.length > 1) {
+      const half = Math.ceil(opt.seasons.length / 2);
+      body += '<div class="blk">正式赛季<span class="blkhint">左：前 ' + half + ' 个　右：后 ' + (opt.seasons.length - half) + ' 个</span></div>' +
+        '<div class="cols"><div class="col">' + opt.seasons.slice(0, half).map(pSeason).join('') + '</div>' +
+        '<div class="col">' + opt.seasons.slice(half).map(pSeason).join('') + (opt.themes ? pThemes() : '') + '</div></div>';
+    } else {
+      body += (opt.seasonsTitle ? '<div class="blk">' + H(opt.seasonsTitle) + '</div>' : '') +
+        '<div class="cols one"><div class="col">' + opt.seasons.map(pSeason).join('') +
+        (opt.themes ? pThemes() : '') + '</div></div>';
+    }
+  } else if (opt.themes) {
+    body += pThemes();
+  }
+  return '<div class="poster' + (narrow ? ' narrow' : '') + '"><div class="pg">' +
+    '<div class="phd"><h1>' + H(opt.title || '燕云十六声 · 版本时间轴') + '</h1>' +
+    '<div class="pmeta">' + H(opt.meta || '') + '</div></div>' +
+    (opt.sub ? '<div class="psub">' + H(opt.sub) + '</div>' : '') +
+    body +
+    '<div class="pfoot">' + H(opt.foot || '') + '</div>' +
+    '</div></div>';
+}
+function buildOutJobs() {
+  const seasons = DATA.filter(function (g) { return g.season; });
+  const tests = DATA.filter(function (g) { return !g.season; });
+  const all = outCount(DATA);
+  const today = new Date().toISOString().slice(0, 10);
+  const foot = '数据据官网版本公告与时间轴整理 · 出图 ' + today;
+  const sub = outRange(DATA) + '　|　赛季以十二律命名 · 版本名取自古诗词 · 每条更新配八字标语';
+  const baseMeta = seasons.length + ' 大赛季 · ' + all.v + ' 个版本 · ' + all.u + ' 条更新';
+
+  if (outMode === 'each') {
+    const jobs = [];
+    if (tests.length) {
+      const c = outCount(tests);
+      jobs.push({
+        name: '00_测试期', width: 760,
+        html: posterHTML({ title: '燕云十六声 · 测试期', meta: c.v + ' 个测试 · ' + c.u + ' 条记录', sub: outRange(tests), tests: tests, testsTitle: false, narrow: true, foot: foot }),
+      });
+    }
+    seasons.forEach(function (g, i) {
+      const c = outCount([g]);
+      jobs.push({
+        name: String(i + 1).padStart(2, '0') + '_' + g.n, width: 760,
+        html: posterHTML({
+          title: '燕云十六声 · ' + g.n,
+          meta: c.v + ' 个版本 · ' + c.u + ' 条更新 · ' + (g.r || ''),
+          sub: '赛季以十二律命名 · 版本名取自古诗词 · 每条更新配八字标语',
+          seasons: [g], narrow: true, foot: foot,
+        }),
+      });
+    });
+    if (MAPS && MAPS.length) {
+      jobs.push({
+        name: '99_版本名与地图主题', width: 760,
+        html: posterHTML({ title: '燕云十六声 · 版本名 → 地图大主题', meta: MAPS.length + ' 个地图主题', themes: true, narrow: true, foot: foot }),
+      });
+    }
+    return jobs;
+  }
+
+  if (outMode === 'single') {
+    return [{
+      name: '燕云十六声_版本时间轴_单列', width: 760,
+      html: posterHTML({ meta: baseMeta, sub: sub, tests: tests, seasons: seasons, themes: true, narrow: true, seasonsTitle: '正式赛季', foot: foot }),
+    }];
+  }
+  return [{
+    name: '燕云十六声_版本时间轴_两列', width: 1160,
+    html: posterHTML({ meta: baseMeta, sub: sub, tests: tests, seasons: seasons, themes: true, foot: foot }),
+  }];
+}
+
+function measureOut(html, width) {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + width + 'px;opacity:0;pointer-events:none;';
+  box.innerHTML = '<style>' + POSTER_CSS + '</style>' + html;
+  document.body.appendChild(box);
+  const h = Math.ceil(box.getBoundingClientRect().height) || 900;
+  box.remove();
+  return h;
+}
+function rasterOut(html, width, scale) {
+  return new Promise(function (resolve, reject) {
+    let h;
+    try { h = measureOut(html, width); } catch (e) { return reject(e); }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + h + '">' +
+      '<foreignObject x="0" y="0" width="' + width + '" height="' + h + '">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml"><style>' + POSTER_CSS + '</style>' + html + '</div>' +
+      '</foreignObject></svg>';
+    const img = new Image();
+    img.onload = function () {
+      try {
+        const c = document.createElement('canvas');
+        c.width = Math.round(width * scale);
+        c.height = Math.round(h * scale);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#F4EFE4';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) {
+          if (!b) return reject(new Error('图片编码失败'));
+          resolve({ blob: b, w: c.width, h: c.height });
+        }, 'image/png');
+      } catch (e) { reject(e); }
+    };
+    img.onerror = function () { reject(new Error('SVG 渲染失败')); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+async function runOut() {
+  const body = document.getElementById('shotBody');
+  const info = document.getElementById('shotInfo');
+  if (!DATA || !DATA.length) { body.innerHTML = '<div class="shot-empty">还没有时间轴数据</div>'; return; }
+  outItems.forEach(function (it) { if (it.url) URL.revokeObjectURL(it.url); });
+  outItems = [];
+  const jobs = buildOutJobs();
+  info.textContent = '生成中…';
+  try {
+    for (let i = 0; i < jobs.length; i++) {
+      body.innerHTML = '<div class="shot-loading">正在生成第 ' + (i + 1) + ' / ' + jobs.length + ' 张…</div>';
+      await new Promise(function (r) { setTimeout(r, 20); });
+      const r = await rasterOut(jobs[i].html, jobs[i].width, outScale);
+      outItems.push({ name: jobs[i].name, blob: r.blob, w: r.w, h: r.h, url: URL.createObjectURL(r.blob) });
+    }
+    renderOut();
+  } catch (err) {
+    body.innerHTML = '<div class="shot-err">出图失败：' + H(String((err && err.message) || err)) +
+      '<br>可切到 2x 再试，或把版式改成「按赛季分张」。</div>';
+    info.textContent = '失败';
+  }
+}
+function renderOut() {
+  const body = document.getElementById('shotBody');
+  const info = document.getElementById('shotInfo');
+  body.innerHTML = outItems.map(function (it, i) {
+    return '<figure class="shot">' +
+      '<img src="' + it.url + '" alt="' + H(it.name) + '">' +
+      '<figcaption><b>' + H(it.name) + '</b><span class="dim">' + it.w + ' × ' + it.h + '</span>' +
+      '<button class="btn" data-dlone="' + i + '">下载这张</button></figcaption></figure>';
+  }).join('') || '<div class="shot-empty">没有生成任何图片</div>';
+  info.textContent = outItems.length + ' 张 · ' + outScale + 'x' +
+    (outItems[0] ? ' · ' + outItems[0].w + '×' + outItems[0].h : '');
+  document.getElementById('btnDlAll').style.display = outItems.length > 1 ? '' : 'none';
+}
+function downloadItem(it) {
+  const a = document.createElement('a');
+  a.href = it.url;
+  a.download = it.name + '.png';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+function downloadAll() {
+  outItems.forEach(function (it, i) {
+    setTimeout(function () { downloadItem(it); }, i * 400);
+  });
+}
+function openDrawer() {
+  document.getElementById('drawer').classList.add('on');
+  runOut();
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('on');
+}
+document.getElementById('btnShot').addEventListener('click', openDrawer);
+document.getElementById('drawer').addEventListener('click', function (e) {
+  if (e.target.closest('[data-closeout]')) { closeDrawer(); return; }
+  const one = e.target.closest('[data-dlone]');
+  if (one) {
+    const it = outItems[Number(one.getAttribute('data-dlone'))];
+    if (it) downloadItem(it);
+  }
+});
+document.getElementById('btnGen').addEventListener('click', runOut);
+document.getElementById('btnDlAll').addEventListener('click', downloadAll);
+document.getElementById('segMode').addEventListener('click', function (e) {
+  const b = e.target.closest('[data-mode]');
+  if (!b) return;
+  outMode = b.getAttribute('data-mode');
+  this.querySelectorAll('[data-mode]').forEach(function (x) { x.classList.toggle('on', x === b); });
+  runOut();
+});
+document.getElementById('segScale').addEventListener('click', function (e) {
+  const b = e.target.closest('[data-scale]');
+  if (!b) return;
+  outScale = Number(b.getAttribute('data-scale'));
+  this.querySelectorAll('[data-scale]').forEach(function (x) { x.classList.toggle('on', x === b); });
+  runOut();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>离恨天书社 · 33 篇作品</title>
+<style>
+:root{
+  --paper:#F4EFE4; --paper2:#FFFCF5; --ink:#1E1A15; --ink2:#57503F;
+  --muted:#938875; --red:#A32D27; --red-soft:#F3E2DE; --line:#E3D9C6; --line2:#D0C2A8;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65}
+a{color:inherit}
+.head{max-width:1240px;margin:0 auto;padding:46px 26px 10px;position:relative}
+.kicker{color:var(--red);letter-spacing:.42em;font-size:12px;margin-bottom:12px}
+h1{font-family:var(--serif);font-size:42px;font-weight:700;letter-spacing:.1em;line-height:1.25}
+h1 em{font-style:normal;font-size:17px;letter-spacing:.16em;color:var(--muted);margin-left:12px;font-weight:400}
+.sub{font-size:13.5px;color:var(--ink2);margin-top:14px;max-width:800px;line-height:1.85}
+.sub b{color:var(--red);font-weight:600}
+.stats{display:flex;gap:34px;margin-top:22px;flex-wrap:wrap}
+.stat{font-size:12px;color:var(--muted);line-height:1.2}
+.stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:700;margin-bottom:4px}
+.stat.done b{color:var(--red)}
+.bar{position:sticky;top:0;z-index:30;background:rgba(244,239,228,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:22px;padding:11px 0}
+.barin{max-width:1240px;margin:0 auto;padding:0 26px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tab{font:inherit;font-size:12.5px;padding:6px 13px;border-radius:20px;border:1px solid var(--line2);background:var(--paper2);color:var(--ink2);cursor:pointer;transition:.15s;white-space:nowrap}
+.tab:hover{border-color:var(--red);color:var(--red)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#F7F1E4;font-weight:600}
+.tab i{font-style:normal;opacity:.6;font-size:11px;margin-left:4px}
+.hint{font-size:11.5px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 26px 10px}
+.sec{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+.sec h2{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.04em}
+.sec span{font-size:11.5px;color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.row{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper2);transition:.16s}
+.row:hover{border-color:var(--line2);box-shadow:0 3px 12px rgba(60,44,20,.06)}
+.mark{flex:0 0 auto;width:19px;height:19px;margin-top:2px;border:1px solid var(--line2);border-radius:50%;background:transparent;cursor:pointer;color:transparent;font-size:11px;line-height:17px;text-align:center;transition:.15s}
+.mark:hover{border-color:var(--red);color:var(--red)}
+.row.read .mark{background:var(--red);border-color:var(--red);color:#fff}
+.row.read .t{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(163,45,39,.4)}
+.rb{min-width:0;flex:1}
+.trow{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.num{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--muted)}
+.t{font-family:var(--serif);font-size:15.5px;font-weight:700;text-decoration:none}
+.t:hover{color:var(--red)}
+.pp{font-size:11.5px;color:var(--ink2);margin-top:4px}
+.pp b{color:var(--muted);font-weight:400}
+.note{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.grp{grid-column:1/-1;margin:14px 0 2px;font-size:12px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:9px}
+.grp:after{content:"";flex:1;height:1px;background:var(--line)}
+.grp b{font-weight:600;color:var(--red);font-family:var(--serif);font-size:13px}
+/* 图文预览 */
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+.shot{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#ded8cc;cursor:zoom-in;aspect-ratio:3/4}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:.25s}
+.shot:hover img{transform:scale(1.035)}
+.shot .no{position:absolute;left:6px;top:6px;background:rgba(20,18,16,.66);color:#F4EFE4;font-size:10px;padding:1px 6px;border-radius:4px;font-family:ui-monospace,Menlo,monospace}
+.galnote{font-size:11.5px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+/* 灯箱 */
+.lb{position:fixed;inset:0;z-index:200;display:none;background:rgba(16,13,10,.955);align-items:center;justify-content:center;padding:26px}
+.lb.on{display:flex}
+.lb img{max-width:min(860px,86vw);max-height:86vh;object-fit:contain;border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.lb .x{position:absolute;right:22px;top:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#F4EFE4;font-size:20px;line-height:1;cursor:pointer}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:76px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#F4EFE4;font-size:26px;cursor:pointer;transition:.15s}
+.lb .nav:hover{background:rgba(255,255,255,.2)}
+.lb .prev{left:18px}.lb .next{right:18px}
+.lb .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:rgba(244,239,228,.72);font-size:12px;letter-spacing:.1em}
+.foot{max-width:1240px;margin:26px auto 0;padding:18px 26px 50px;font-size:11.5px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line)}
+@media(max-width:1000px){.list{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){h1{font-size:30px}h1 em{display:block;margin:8px 0 0;font-size:14px}.head,.wrap,.foot,.barin{padding-left:16px;padding-right:16px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="kicker">燕云十六声 · 诗话别录</div>
+  <h1>离恨天书社<em>33 篇作品</em></h1>
+  <div class="sub">维基「诗话·别录」中作者栏标注<b>离恨天书社</b>的全部 33 篇，逐篇核对过。按剧情地域分五条线：清河 12 · 开封 8 · 河西／滹沱 7 · 青州 3 · 无属地 3。<b>点标题</b>开维基原文，<b>点圆圈</b>标记已读。下方附书社主题图文 10 张。</div>
+  <div class="stats">
+    <div class="stat"><b>33</b>作品总数</div>
+    <div class="stat"><b>5</b>剧情线</div>
+    <div class="stat"><b>10</b>图文页</div>
+    <div class="stat done"><b id="stRead">0</b>已读</div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="barin">
+    <div class="tabs" id="tabs"></div>
+    <span class="hint">已读 <b id="stRead2">0</b> / 33</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec"><h2>作品清单</h2><span>按剧情线分组 · 主题人物为作品核心角色</span></div>
+  <div class="list" id="list"></div>
+</div>
+
+<div class="wrap" style="padding-top:26px">
+  <div class="sec"><h2>书社主题图文</h2><span>10 页 · 1080×1440 · 点击看大图</span></div>
+  <div class="galnote">小红书图文第一版：以书社作品为素材的十页版式，含封面、名句页与人物页。</div>
+  <div class="gallery" id="gallery"></div>
+</div>
+
+<div class="foot">
+  清单来源：燕云十六声中文维基（灰机 wiki），逐篇核对作者栏「离恨天书社」。<br>
+  《探海》《得名》《第五步》《寄身千载》的书名本身带书名号，链接中已保留。标注「相关但非其作品」的两条不计入 33 篇。
+</div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbx">×</button>
+  <button class="nav prev" id="lbp">‹</button>
+  <img id="lbimg" alt="">
+  <button class="nav next" id="lbn">›</button>
+  <div class="cap" id="lbcap"></div>
+</div>
+
+<script>
+const ROWS = [{"group": "清河线（12 篇）", "no": "01", "title": "江湖一刀", "people": "伊刀、少东家、寒香寻", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/江湖一刀"}, {"group": "清河线（12 篇）", "no": "02", "title": "一个江湖里的故事", "people": "伊刀、褚清泉", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/一个江湖里的故事"}, {"group": "清河线（12 篇）", "no": "03", "title": "寒夜梨花", "people": "千夜、寒香寻", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/寒夜梨花"}, {"group": "清河线（12 篇）", "no": "04", "title": "惊鸿影", "people": "天不收、寒香寻", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/惊鸿影"}, {"group": "清河线（12 篇）", "no": "05", "title": "井下生寒", "people": "天不收、寒香寻", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/井下生寒"}, {"group": "清河线（12 篇）", "no": "06", "title": "天不收育娃往事", "people": "天不收、窦豆豆、姚药药", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/天不收育娃往事"}, {"group": "清河线（12 篇）", "no": "07", "title": "山月心事", "people": "田英、黎蓁蓁", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/山月心事"}, {"group": "清河线（12 篇）", "no": "08", "title": "无名刀法", "people": "江晏、陈子奚", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/无名刀法"}, {"group": "清河线（12 篇）", "no": "09", "title": "少年欢", "people": "古乐、仇越海", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/少年欢"}, {"group": "清河线（12 篇）", "no": "10", "title": "秋月孤悬", "people": "秋兰、秋水仙子", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/秋月孤悬"}, {"group": "清河线（12 篇）", "no": "11", "title": "庙堂将倾", "people": "柴荣、魏仁浦", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/庙堂将倾"}, {"group": "清河线（12 篇）", "no": "12", "title": "绣金舞", "people": "李祚、柳青衣", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/绣金舞"}, {"group": "开封线（8 篇）", "no": "13", "title": "千秋同辉", "people": "赵光义、兄长（赵匡胤）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/千秋同辉"}, {"group": "开封线（8 篇）", "no": "14", "title": "光与影", "people": "沈义伦、郑鄂", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/光与影"}, {"group": "开封线（8 篇）", "no": "15", "title": "殊途", "people": "石贞、容鸢", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/殊途"}, {"group": "开封线（8 篇）", "no": "16", "title": "两个傻子", "people": "东阙、持剑少年", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/两个傻子"}, {"group": "开封线（8 篇）", "no": "17", "title": "武林秘史·无痕不见", "people": "君不见、温无痕", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/武林秘史·无痕不见"}, {"group": "开封线（8 篇）", "no": "18", "title": "青冥执伞", "people": "姜隗、阿姐", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/青冥执伞"}, {"group": "开封线（8 篇）", "no": "19", "title": "千里路", "people": "京娘、神秘棍客（原文作「？？？」）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/千里路"}, {"group": "开封线（8 篇）", "no": "20", "title": "博浪奇谭", "people": "张错、冯如之、朱鱼、冯夷", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/博浪奇谭"}, {"group": "河西／滹沱线（7 篇）", "no": "21", "title": "他们的诗", "people": "兰澳、方白、小盘（河西秦川）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/他们的诗"}, {"group": "河西／滹沱线（7 篇）", "no": "22", "title": "半掌惊涛", "people": "兰守持、兰澳（河西秦川）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/半掌惊涛"}, {"group": "河西／滹沱线（7 篇）", "no": "23", "title": "稳赚不赔", "people": "康珍珠、郭昕（河西玉门关）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/稳赚不赔"}, {"group": "河西／滹沱线（7 篇）", "no": "24", "title": "刀意在藏", "people": "张淮深、张议潮（河西凉州）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/刀意在藏"}, {"group": "河西／滹沱线（7 篇）", "no": "25", "title": "《探海》", "people": "林险生、萧鹤衣（不见山滹沱）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/《探海》"}, {"group": "河西／滹沱线（7 篇）", "no": "26", "title": "《得名》", "people": "费亦可、西楼说书先生（不见山滹沱）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/《得名》"}, {"group": "河西／滹沱线（7 篇）", "no": "27", "title": "《第五步》", "people": "江晏、王清、拾尸者（滹沱河北岸）", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/《第五步》"}, {"group": "青州线（3 篇）", "no": "28", "title": "何名天上人", "people": "李昭雪、雩真", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/何名天上人"}, {"group": "青州线（3 篇）", "no": "29", "title": "如是观音", "people": "孙不弃、水月", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/如是观音"}, {"group": "青州线（3 篇）", "no": "30", "title": "天下第一剑", "people": "雩真、阿尧", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/天下第一剑"}, {"group": "无属地（3 篇）", "no": "31", "title": "发善心", "people": "慕容秋、桃花", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/发善心"}, {"group": "无属地（3 篇）", "no": "32", "title": "归路绵绵", "people": "小鸭、持灯人", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/归路绵绵"}, {"group": "无属地（3 篇）", "no": "33", "title": "《寄身千载》", "people": "陈子奚、陈慎", "note": "", "url": "https://yy16s.huijiwiki.com/wiki/《寄身千载》"}, {"group": "相关但非其作品", "no": "", "title": "惊爆！身份揭秘", "people": "", "note": "作者佚名，写「太湖梨膏糖」韩烟罗因离恨天书社走红而焦虑高产，可作设定背景", "url": "https://yy16s.huijiwiki.com/wiki/惊爆！身份揭秘"}, {"group": "相关但非其作品", "no": "", "title": "诗话（总入口）", "people": "", "note": "维基书库页面，动态检索，不直接列出全部条目", "url": "https://yy16s.huijiwiki.com/wiki/诗话"}];
+const GROUPS = ["清河线（12 篇）", "开封线（8 篇）", "河西／滹沱线（7 篇）", "青州线（3 篇）", "无属地（3 篇）", "相关但非其作品"];
+const IMGS = ["P01.png", "P02.png", "P03.png", "P04.png", "P05.png", "P06.png", "P07.png", "P08.png", "P09.png", "P10.png"];
+const LS = 'yanyun.lihen.read.v1';
+let read = new Set();
+try { read = new Set(JSON.parse(localStorage.getItem(LS) || '[]')); } catch (e) {}
+let g = '全部';
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key = r => r.group + '#' + r.no + '#' + r.title;
+
+function render() {
+  let html = '';
+  GROUPS.forEach(grp => {
+    if (g !== '全部' && grp !== g) return;
+    const rs = ROWS.filter(r => r.group === grp);
+    html += '<div class="grp">' + esc(grp.replace(/（.*?）/, '')) + ' <b>' + rs.length + '</b></div>';
+    rs.forEach(r => {
+      const k = key(r), rd = read.has(k) ? ' read' : '';
+      html += '<div class="row' + rd + '" data-k="' + esc(k) + '">' +
+        '<button class="mark" title="标记已读">✓</button>' +
+        '<div class="rb"><div class="trow">' +
+          (r.no ? '<span class="num">' + esc(r.no) + '</span>' : '') +
+          (r.url ? '<a class="t" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>'
+                 : '<span class="t">' + esc(r.title) + '</span>') +
+        '</div>' +
+        (r.people ? '<div class="pp"><b>主题人物</b>　' + esc(r.people) + '</div>' : '') +
+        (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') +
+        '</div></div>';
+    });
+  });
+  document.getElementById('list').innerHTML = html;
+  upd();
+}
+function upd() {
+  document.getElementById('stRead').textContent = read.size;
+  document.getElementById('stRead2').textContent = read.size;
+}
+document.getElementById('tabs').innerHTML = ['全部'].concat(GROUPS.filter(x => x.indexOf('相关') < 0)).map(c =>
+  '<button class="tab' + (c === '全部' ? ' on' : '') + '" data-g="' + esc(c) + '">' +
+  esc(c.replace(/（.*?）/, '')) + '<i>' + (c === '全部' ? ROWS.filter(r => r.group.indexOf('相关') < 0).length : ROWS.filter(r => r.group === c).length) + '</i></button>'
+).join('');
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  g = b.dataset.g;
+  document.querySelectorAll('#tabs .tab').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+document.getElementById('list').addEventListener('click', e => {
+  const m = e.target.closest('.mark'); if (!m) return;
+  const row = m.closest('.row'), k = row.dataset.k;
+  if (read.has(k)) read.delete(k); else read.add(k);
+  row.classList.toggle('read', read.has(k));
+  try { localStorage.setItem(LS, JSON.stringify([...read])); } catch (err) {}
+  upd();
+});
+
+// 图文预览
+document.getElementById('gallery').innerHTML = IMGS.map((f, i) =>
+  '<div class="shot" data-i="' + i + '"><img src="lihen/' + f + '" loading="lazy" alt=""><span class="no">P' + String(i + 1).padStart(2, '0') + '</span></div>'
+).join('');
+
+let cur = 0;
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
+function show(i) {
+  cur = (i + IMGS.length) % IMGS.length;
+  lbimg.src = 'lihen/' + IMGS[cur];
+  lbcap.textContent = 'P' + String(cur + 1).padStart(2, '0') + ' / ' + IMGS.length;
+}
+document.getElementById('gallery').addEventListener('click', e => {
+  const s = e.target.closest('.shot'); if (!s) return;
+  show(Number(s.dataset.i)); lb.classList.add('on');
+});
+document.getElementById('lbx').addEventListener('click', () => lb.classList.remove('on'));
+document.getElementById('lbp').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+document.getElementById('lbn').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('on'); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') lb.classList.remove('on');
+  if (e.key === 'ArrowLeft') show(cur - 1);
+  if (e.key === 'ArrowRight') show(cur + 1);
+});
+render();
+</script>
+</body>
+</html>

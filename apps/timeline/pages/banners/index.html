@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燕云十六声 · 版本资料站</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F4EFE4;color:#1E1A15;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1500px;margin:0 auto;padding:32px 34px 70px}
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;background:rgba(244,239,228,.95);backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid #E6DCC8;margin:-32px -34px 26px}
+.tab{font:inherit;font-size:15px;font-weight:700;letter-spacing:.5px;color:#6A5E4F;background:#fff;border:1px solid #E0D4BC;border-radius:22px;padding:9px 22px;cursor:pointer;transition:all .15s}
+.tab:hover{border-color:#B5322A;color:#B5322A}
+.tab.on{background:#1E1A15;color:#F4EFE4;border-color:#1E1A15}
+.foot-tools{display:flex;gap:10px;justify-content:center;margin-top:36px;padding-top:18px;border-top:1px dashed #D9CCB2}
+.foot-tools button{font:inherit;font-size:12px;font-weight:600;color:#9A8C74;background:transparent;border:0;cursor:pointer;padding:4px 10px;border-radius:6px}
+.foot-tools button:hover{background:#F1EADD;color:#B5322A}
+.tip{font-size:13px;color:#9A8C74;margin:0 0 26px;background:#FBF7EE;border-left:3px solid #B5322A;padding:10px 14px;border-radius:0 8px 8px 0;line-height:1.7}
+.view{display:none}.view.on{display:block}
+.hero{border-bottom:3px solid #1E1A15;padding-bottom:18px;margin-bottom:8px}
+.hero h1{font-size:38px;letter-spacing:2px;font-weight:800}
+.hero .sub{font-size:15px;color:#6A5E4F;margin-top:10px;line-height:1.7}
+.hero .sub b{color:#B5322A}
+.season-head{display:flex;align-items:center;gap:14px;margin:38px 0 16px;padding:12px 16px;background:#fff;border-radius:10px;border-left:6px solid var(--sc);box-shadow:0 2px 8px rgba(80,60,20,.05)}
+.season-head .idx{font-size:22px;font-weight:800;color:var(--sc);font-family:ui-monospace,Menlo,monospace}
+.season-head .nm{font-size:22px;font-weight:800;letter-spacing:2px}
+.season-head .rg{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--sc);font-weight:600}
+.season-head .ct{margin-left:auto;font-size:13px;color:#9A8C74;background:#F5EFE2;padding:3px 10px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid #E6DCC8;border-radius:10px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(80,60,20,.15)}
+.imgwrap{position:relative;overflow:hidden;cursor:zoom-in}
+.imgwrap img{display:block;width:100%;aspect-ratio:2.51;object-fit:cover}
+.zoom{position:absolute;top:8px;right:8px;background:rgba(30,26,21,.6);color:#fff;font-size:15px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;opacity:0;transition:opacity .15s}
+.imgwrap:hover .zoom{opacity:1}
+figcaption{padding:11px 13px 12px}
+.slo{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.slo b{font-size:17px;color:#B5322A;font-weight:700;letter-spacing:1px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#9A8C74;margin-bottom:2px}
+.meta .dt,.meta .vr{font-family:ui-monospace,Menlo,monospace;background:#F5EFE2;padding:2px 7px;border-radius:4px}
+.vn{font-weight:600;letter-spacing:.5px;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.lnk-inline{font-size:12px;font-weight:600;color:#B5322A;text-decoration:none;border-bottom:1px solid #E2B0AB;white-space:nowrap;line-height:1.4}
+.lnk-inline:hover{color:#8A2019;border-color:#8A2019}
+.hover-acts{margin-left:auto;display:inline-flex;gap:5px;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.card:hover .hover-acts{opacity:1;visibility:visible}
+.act{font:inherit;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid #E0D4BC;background:#FBF7EE;color:#6A5E4F;border-radius:7px;padding:4px 9px;transition:all .15s;line-height:1.4}
+.act:hover{background:#F1EADD;border-color:#C9B99A}
+.act.ed:hover{color:#8A6D1F;border-color:#C9AC55}
+.act.dl:hover{color:#B5322A;border-color:#D98A82;background:#FDECEA}
+/* 时间轴视图 */
+.tl-sub{max-width:1160px;margin:0 auto}
+.tl-tests{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px}
+.tl-tcard{background:#FBF7EE;border:1px solid #E2D7C1;border-radius:10px;padding:14px 15px}
+.tl-tn{font-size:21px;font-weight:800;color:#8A7C66}.tl-td{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:#6A5E4F;margin:6px 0 4px}.tl-tx{font-size:14px;color:#9A8C74;line-height:1.5}
+.tl-blk{font-size:20px;font-weight:700;color:#6A5E4F;margin:6px 0 14px;display:flex;align-items:center;gap:10px}
+.tl-blk::before{content:"";width:8px;height:20px;background:#B5322A;border-radius:2px}
+.tl-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.tl-season{background:#fff;border:1px solid #E6DCC8;border-left:7px solid var(--sc);border-radius:10px;margin-bottom:26px;overflow:hidden;box-shadow:0 2px 8px rgba(80,60,20,.05)}
+.tl-sh{background:linear-gradient(90deg,#F7F1E4,#fff);padding:15px 18px;border-bottom:1px solid #EFE7D7}
+.tl-sname{font-size:26px;font-weight:800;letter-spacing:2px}.tl-sname small{font-size:14px;font-weight:500;color:#9A8C74;margin-left:10px;letter-spacing:0}
+.tl-srange{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:var(--sc);margin-top:5px;font-weight:600}
+.tl-body{padding:8px 18px 14px}
+.tl-ver{padding:11px 0;border-bottom:1px dashed #E8DFCE}.tl-ver:last-child{border-bottom:0}
+.tl-vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tl-vname{font-size:20px;font-weight:800;letter-spacing:1px}
+.tl-ups{margin-top:7px;padding-left:12px;border-left:2px solid #F0E7D5}
+.tl-upd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:5px 0;border-bottom:1px dotted #F0E7D5}.tl-upd:last-child{border-bottom:0}
+.tl-slogan{font-size:16px;color:#B5322A;font-weight:600;letter-spacing:.5px}
+.tl-uv,.tl-ud{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#3E382E;background:#F1EADD;padding:1px 7px;border-radius:5px}
+.tl-ud{color:#9A8C74;background:transparent}
+.tl-acts{display:inline-flex;gap:5px;margin-left:auto;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.tl-upd:hover .tl-acts{opacity:1;visibility:visible}
+.tl-acts .act{font-size:11px;padding:2px 7px}
+.theme-sec{background:#FBF7EE;border:1px solid #E6DCC8;border-radius:10px;padding:16px 18px 8px;box-shadow:0 2px 8px rgba(80,60,20,.05)}
+.theme-note{font-size:13px;color:#9A8C74;line-height:1.5;margin-bottom:10px}
+.trow{display:grid;grid-template-columns:104px 150px 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed #E8DFCE}
+.trow:last-child{border-bottom:0}
+.tmap{font-size:15px;font-weight:800;color:#6A5E4F;background:#F1EADD;border-radius:6px;padding:3px 8px;text-align:center}
+.tver{font-size:18px;font-weight:800;color:#B5322A;letter-spacing:.5px}
+.tq{font-size:13px;color:#8A7C66;line-height:1.5}
+/* 弹窗 */
+.lb,.em{display:none;position:fixed;inset:0;background:rgba(20,16,12,.88);z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+.lb.on,.em.on{display:flex}
+.lb img{max-width:94vw;max-height:74vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb .info{color:#E8DCC4;text-align:center;margin-top:16px}.lb .info h3{font-size:22px;color:#fff;letter-spacing:2px;margin-bottom:8px}.lb .info p{font-size:14px;opacity:.85;line-height:1.8}
+.lb .info a{color:#E8B84B;text-decoration:none;border-bottom:1px solid #E8B84B}
+.close{position:absolute;top:18px;right:26px;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+.em-box{background:#FBF7EE;border-radius:14px;padding:26px 30px;width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:92vh;overflow:auto}
+.em-box h3{font-size:22px;margin-bottom:6px;color:#1E1A15}
+.em-box .hint{font-size:13px;color:#9A8C74;margin-bottom:18px}
+.em-box label{display:block;font-size:13px;font-weight:600;color:#6A5E4F;margin:12px 0 5px}
+.em-box input,.em-box select{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #D9CCB2;border-radius:8px;background:#fff;color:#1E1A15}
+.em-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.em-btns button{font:inherit;font-size:15px;font-weight:700;padding:10px 22px;border-radius:8px;cursor:pointer;border:1px solid #D9CCB2;background:#fff;color:#6A5E4F}
+.em-btns .primary{background:#1E1A15;color:#F4EFE4;border-color:#1E1A15}
+.em-btns .cancel:hover{background:#F1EADD}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}.tl-cols{grid-template-columns:1fr}.tl-tests{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="wrap">
+<div class="tabs">
+<button class="tab on" data-v="gallery">🖼 公告图鉴</button>
+<button class="tab" data-v="timeline">📅 版本时间轴</button>
+</div>
+<div class="tip" id="tipbar">💡 图鉴：点图片看大图；版本名后 <b>🔗</b> 直接打开官网，鼠标移到卡片上会显示 <b>✏️ 修改 / 🗑 删除</b>。改动保存在本机浏览器。</div>
+<div class="view on" id="v-gallery"></div>
+<div class="view" id="v-timeline"></div>
+<div class="foot-tools"><button id="btn-export">⬇ 导出数据</button><button id="btn-reset">↺ 恢复默认</button></div>
+</div>
+<div class="lb" id="lb"><span class="close" id="lb-close">×</span><img id="lb-img" src=""><div class="info"><h3 id="lb-slo"></h3><p id="lb-meta"></p></div></div>
+<div class="em" id="em"><div class="em-box"><h3>✏️ 修改公告</h3><div class="hint">修改后图鉴与时间轴会同步更新，并保存在本机。</div>
+<label>八字标语</label><input id="f-slogan" placeholder="四字｜四字">
+<label>版本名</label><input id="f-vname">
+<label>版本号</label><input id="f-ver">
+<label>日期</label><input id="f-date">
+<label>公告链接</label><input id="f-url">
+<label>所属赛季</label><select id="f-season"></select>
+<div class="em-btns"><button class="cancel" id="f-cancel">取消</button><button class="primary" id="f-save">保存</button></div>
+</div></div>
+<script>
+const DEFAULT={"notices": [{"id": 1, "season": "黄钟长鸣", "vname": "公测版本", "ver": "1.0", "date": "2024.12.27", "slogan": "重定既定｜天生武侠", "url": "https://www.yysls.cn/news/update/20241228/40412_1202742.html", "file": "banner_01_20241227_10.jpg"}, {"id": 2, "season": "黄钟长鸣", "vname": "天地似熔炉", "ver": "1.2", "date": "2025.1.9", "slogan": "开封焕新｜双端共鸣", "url": "https://www.yysls.cn/news/update/20250110/40412_1205349.html", "file": "banner_02_202519_12.jpg"}, {"id": 3, "season": "黄钟长鸣", "vname": "今古同此夜", "ver": "1.3", "date": "2025.1.17", "slogan": "万家一园｜天下同乐", "url": "https://www.yysls.cn/news/update/20250121/40412_1207364.html", "file": "banner_03_2025117_13.jpg"}, {"id": 4, "season": "黄钟长鸣", "vname": "新岁望故园", "ver": "1.4", "date": "2025.1.24", "slogan": "新岁启瑞｜共庆韶年", "url": "https://www.yysls.cn/news/update/20250123/40412_1209149.html", "file": "banner_04_2025124_14.jpg"}, {"id": 5, "season": "黄钟长鸣", "vname": "灯火暖千家", "ver": "1.5", "date": "2025.2.14", "slogan": "鱼龙夜舞｜星火长明", "url": "https://www.yysls.cn/news/update/20250214/40412_1211777.html", "file": "banner_05_2025214_15.jpg"}, {"id": 6, "season": "黄钟长鸣", "vname": "灯火暖千家", "ver": "1.5.5", "date": "2025.2.28", "slogan": "酒染朔漠｜春新万家", "url": "https://www.yysls.cn/news/update/20250228/40412_1215112.html", "file": "banner_06_2025228_155.jpg"}, {"id": 7, "season": "黄钟长鸣", "vname": "暖风竞遨游", "ver": "1.6", "date": "2025.3.14", "slogan": "云旗猎猎｜百业将兴", "url": "https://www.yysls.cn/news/update/20250313/40412_1218779.html", "file": "banner_07_2025314_16.jpg"}, {"id": 8, "season": "黄钟长鸣", "vname": "暖风竞遨游", "ver": "1.6.5", "date": "2025.3.21", "slogan": "江湖侠奥｜八方竞鸣", "url": "https://www.yysls.cn/news/update/20250321/40412_1220794.html", "file": "banner_08_2025321_165.jpg"}, {"id": 9, "season": "夹钟并作", "vname": "明月照玉门", "ver": "1.7", "date": "2025.3.28", "slogan": "长风万里｜吹度玉门", "url": "https://www.yysls.cn/news/update/20250328/40412_1223093.html", "file": "banner_09_2025328_17.jpg"}, {"id": 10, "season": "夹钟并作", "vname": "明月照玉门", "ver": "1.7.5A", "date": "2025.4.3", "slogan": "念吾一身｜遥望长安", "url": "https://www.yysls.cn/news/update/20250403/40412_1224636.html", "file": "banner_10_202543_175A.jpg"}, {"id": 11, "season": "夹钟并作", "vname": "明月照玉门", "ver": "1.7.5B", "date": "2025.4.11", "slogan": "箫渡春风｜战砺群侠", "url": "https://www.yysls.cn/news/update/20250411/40412_1226559.html", "file": "banner_11_2025411_175B.jpg"}, {"id": 12, "season": "夹钟并作", "vname": "南风知昼暖", "ver": "1.8", "date": "2025.4.25", "slogan": "万物萌荫｜沐雨闲游", "url": "https://www.yysls.cn/news/update/20250425/40412_1230241.html", "file": "banner_12_2025425_18.jpg"}, {"id": 13, "season": "夹钟并作", "vname": "南风知昼暖", "ver": "1.8.5A", "date": "2025.5.9", "slogan": "荷风催暑｜共拓侠声", "url": "https://www.yysls.cn/news/update/20250509/40412_1233182.html", "file": "banner_13_202559_185A.jpg"}, {"id": 14, "season": "夹钟并作", "vname": "悠悠凉州彻", "ver": "1.8.5B", "date": "2025.5.16", "slogan": "倾杯对月｜雪满凉州", "url": "https://www.yysls.cn/news/update/20250515/40412_1234281.html", "file": "banner_14_2025516_185B.jpg"}, {"id": 15, "season": "夹钟并作", "vname": "悠悠凉州彻", "ver": "1.8.5C", "date": "2025.5.23", "slogan": "午风清暑｜仲夏祈安", "url": "https://www.yysls.cn/news/update/20250521/40412_1235887.html", "file": "banner_15_2025523_185C.jpg"}, {"id": 16, "season": "夹钟并作", "vname": "悠悠凉州彻", "ver": "1.8.5D", "date": "2025.5.30", "slogan": "千峰度厄｜卧佛心中", "url": "https://www.yysls.cn/news/update/20250528/40412_1237336.html", "file": "banner_16_2025530_185D.jpg"}, {"id": 17, "season": "夹钟并作", "vname": "悠悠凉州彻", "ver": "1.9.0A", "date": "2025.6.6", "slogan": "置月怀袖｜歌舞同樽", "url": "https://www.yysls.cn/news/update/20250605/40412_1238780.html", "file": "banner_17_202566_190A.jpg"}, {"id": 18, "season": "蕤宾同音", "vname": "关头万里春", "ver": "1.9.0B", "date": "2025.6.20", "slogan": "长夜无声｜风诵故城", "url": "https://www.yysls.cn/news/update/20250619/40412_1241548.html", "file": "banner_18_2025620_190B.jpg"}, {"id": 19, "season": "蕤宾同音", "vname": "关头万里春", "ver": "1.9.0C", "date": "2025.7.11", "slogan": "伏蛰点夏｜尘上行舟", "url": "https://www.yysls.cn/news/update/20250710/40412_1246349.html", "file": "banner_19_2025711_190C.jpg"}, {"id": 20, "season": "蕤宾同音", "vname": "君自故乡来", "ver": "1.9.5A", "date": "2025.7.25", "slogan": "炽夏千藏｜玄机破浪", "url": "https://www.yysls.cn/news/update/20250724/40412_1249411.html", "file": "banner_20_2025725_195A.jpg"}, {"id": 21, "season": "蕤宾同音", "vname": "君自故乡来", "ver": "1.9.5B", "date": "2025.8.8", "slogan": "竹簟枕月｜夏夜未央", "url": "https://www.yysls.cn/news/update/20250807/40412_1252389.html", "file": "banner_21_202588_195B.jpg"}, {"id": 22, "season": "蕤宾同音", "vname": "君自故乡来", "ver": "1.9.5C", "date": "2025.8.15", "slogan": "荷香销夏｜竹露分凉", "url": "https://www.yysls.cn/news/update/20250814/40412_1253743.html", "file": "banner_22_2025815_195C.jpg"}, {"id": 23, "season": "蕤宾同音", "vname": "流水向秦川", "ver": "1.9.5D", "date": "2025.8.29", "slogan": "川行八百｜风寄四时", "url": "https://www.yysls.cn/news/update/20250828/40412_1256432.html", "file": "banner_23_2025829_195D.jpg"}, {"id": 24, "season": "蕤宾同音", "vname": "流水向秦川", "ver": "1.9.5E", "date": "2025.9.12", "slogan": "凉秋结露｜待砺新行", "url": "https://www.yysls.cn/news/update/20250911/40412_1258817.html", "file": "banner_24_2025912_195E.jpg"}, {"id": 25, "season": "南吕传响", "vname": "我行山川异", "ver": "2.0", "date": "2025.9.26", "slogan": "山不见我｜我自见山", "url": "https://www.yysls.cn/news/update/20250926/40412_1261669.html", "file": "banner_25_2025926_20.jpg"}, {"id": 26, "season": "南吕传响", "vname": "浮云万里身", "ver": "2.1", "date": "2025.10.24", "slogan": "浮云朝露｜继之者谁", "url": "https://www.yysls.cn/news/update/20251023/40412_1266644.html", "file": "banner_26_20251024_21.jpg"}, {"id": 27, "season": "南吕传响", "vname": "古今同此月", "ver": "2.1.5", "date": "2025.10.31", "slogan": "中宵见月｜今古同辉", "url": "https://www.yysls.cn/news/update/20251031/40412_1268055.html", "file": "banner_27_20251031_215.jpg"}, {"id": 28, "season": "南吕传响", "vname": "纵意戏九天", "ver": "2.2", "date": "2025.11.7", "slogan": "意气扬威｜乐舞蹁跹", "url": "https://www.yysls.cn/news/update/20251106/40412_1269452.html", "file": "banner_28_2025117_22.jpg"}, {"id": 29, "season": "南吕传响", "vname": "谁共入云飞", "ver": "2.2.5A", "date": "2025.11.21", "slogan": "星垂平野｜山月正酣", "url": "https://www.yysls.cn/news/update/20251121/40412_1272392.html", "file": "banner_29_20251121_225A.jpg"}, {"id": 30, "season": "南吕传响", "vname": "谁共入云飞", "ver": "2.2.5B", "date": "2025.12.5", "slogan": "凌云之上｜灿然星陈", "url": "https://www.yysls.cn/news/update/20251204/40412_1274687.html", "file": "banner_30_2025125_225B.jpg"}, {"id": 31, "season": "南吕传响", "vname": "谁共入云飞", "ver": "2.2.5C", "date": "2025.12.12", "slogan": "游衍千机｜探幽破阵", "url": "https://www.yysls.cn/news/update/20251211/40412_1275966.html", "file": "banner_31_20251212_225C.jpg"}, {"id": 32, "season": "黄钟正响", "vname": "饮马渡秋水", "ver": "2.3", "date": "2025.12.27", "slogan": "有幸与君｜侠路相逢", "url": "https://www.yysls.cn/news/update/20251227/40412_1278918.html", "file": "banner_32_20251227_23.jpg"}, {"id": 33, "season": "黄钟正响", "vname": "饮马渡秋水", "ver": "2.3.5", "date": "2026.1.9", "slogan": "蛇蝎影外｜风雨声中", "url": "https://www.yysls.cn/news/update/20260108/40412_1280828.html", "file": "banner_33_202619_235.jpg"}, {"id": 34, "season": "黄钟正响", "vname": "北风吹蒹葭", "ver": "2.4", "date": "2026.1.30", "slogan": "别日何易｜会日何难", "url": "https://www.yysls.cn/news/update/20260129/40412_1284371.html", "file": "banner_34_2026130_24.jpg"}, {"id": 35, "season": "黄钟正响", "vname": "宫阙日初升", "ver": "2.4.5", "date": "2026.2.6", "slogan": "云涌金殿｜御苑听风", "url": "https://www.yysls.cn/news/update/20260206/40412_1285775.html", "file": "banner_35_202626_245.jpg"}, {"id": 36, "season": "黄钟正响", "vname": "侠情满此宵", "ver": "2.5", "date": "2026.2.27", "slogan": "灯彻元夜｜义助芸生", "url": "https://www.yysls.cn/news/update/20260227/40412_1288482.html", "file": "banner_36_2026227_25.jpg"}, {"id": 37, "season": "黄钟正响", "vname": "侠情满此宵", "ver": "2.5.5A", "date": "2026.3.13", "slogan": "恩仇入庙｜大道朝天", "url": "https://www.yysls.cn/news/update/20260312/40412_1290804.html", "file": "banner_37_2026313_255A.jpg"}, {"id": 38, "season": "夹钟奏雅", "vname": "暖阳游春郊", "ver": "2.5.5B", "date": "2026.3.27", "slogan": "丽日元启｜年芳在斯", "url": "https://www.yysls.cn/news/update/20260327/40412_1293253.html", "file": "banner_38_2026327_255B.jpg"}, {"id": 39, "season": "夹钟奏雅", "vname": "暖阳游春郊", "ver": "2.5.5C", "date": "2026.4.10", "slogan": "千檐蔽浪｜万厦同春", "url": "https://www.yysls.cn/news/update/20260410/40412_1295417.html", "file": "banner_39_2026410_255C.jpg"}, {"id": 40, "season": "夹钟奏雅", "vname": "海岱有朋来", "ver": "2.6.0A", "date": "2026.4.24", "slogan": "岱宗揖客｜泰河开筵", "url": "https://www.yysls.cn/news/update/20260424/40412_1297631.html", "file": "banner_40_2026424_260A.jpg"}, {"id": 41, "season": "夹钟奏雅", "vname": "海岱有朋来", "ver": "2.6.0B", "date": "2026.5.8", "slogan": "踏鼓摇扇｜且沐春深", "url": "https://www.yysls.cn/news/update/20260508/40412_1299459.html", "file": "banner_41_202658_260B.jpg"}, {"id": 42, "season": "夹钟奏雅", "vname": "千秋同襟抱", "ver": "2.6.5A", "date": "2026.5.29", "slogan": "文心可鉴｜知己长存", "url": "https://www.yysls.cn/news/update/20260529/40412_1302180.html", "file": "banner_42_2026529_265A.jpg"}, {"id": 43, "season": "夹钟奏雅", "vname": "千秋同襟抱", "ver": "2.6.5B", "date": "2026.6.12", "slogan": "文争奇思｜武竞绝艺", "url": "https://www.yysls.cn/news/update/20260612/40412_1304017.html", "file": "banner_43_2026612_265B.jpg"}, {"id": 44, "season": "蕤宾叠奏", "vname": "陌上花正好", "ver": "2.7.0A", "date": "2026.6.26", "slogan": "乘风行舟｜从我追游", "url": "https://www.yysls.cn/news/update/20260626/40412_1305722.html", "file": "banner_44_2026626_270A.jpg"}, {"id": 45, "season": "蕤宾叠奏", "vname": "陌上花正好", "ver": "2.7.0B", "date": "2026.7.10", "slogan": "一江烟水｜几处闲情", "url": "https://www.yysls.cn/news/update/20260710/40412_1307203.html", "file": "banner_45_2026710_270B.jpg"}, {"id": 46, "season": "蕤宾叠奏", "vname": "陌上花正好", "ver": "2.7.5A", "date": "2026.7.24", "slogan": "清风柳岸｜丽日芳洲", "url": "https://www.yysls.cn/news/update/20260724/40412_1308961.html", "file": "banner_46_2026724_275A.jpg"}, {"id": 47, "season": "蕤宾叠奏", "vname": "陌上花正好", "ver": "2.7.5B", "date": "2026.8.7", "slogan": "澹荡清风｜悠扬怀抱", "url": "https://www.yysls.cn/news/update/20260807/40412_1310473.html", "file": "banner_47_202687_275B.jpg"}, {"id": 48, "season": "蕤宾叠奏", "vname": "陌上花正好", "ver": "2.7.5C", "date": "2026.8.14", "slogan": "飘飘秋夕｜皓皓秋辉", "url": "https://www.yysls.cn/news/update/20260814/40412_1311059.html", "file": "banner_48_2026814_275C.jpg"}, {"id": 49, "season": "蕤宾叠奏", "vname": "芳草意留人", "ver": "2.8.0A", "date": "2026.8.28", "slogan": "游心无垠｜远思长想", "url": "https://www.yysls.cn/news/update/20260828/40412_1312486.html", "file": "banner_49_2026828_280A.jpg"}, {"id": 50, "season": "蕤宾叠奏", "vname": "芳草意留人", "ver": "2.8.0B", "date": "2026.9.10", "slogan": "白露沾衣｜明月待人", "url": "https://www.yysls.cn/news/update/20260910/40412_1313540.html", "file": "banner_50_2026910_280B.jpg"}, {"id": 51, "season": "南吕相和", "vname": "平澜起风波", "ver": "2.8.5", "date": "2026.9.24", "slogan": "山雨欲来｜落叶知秋", "url": "https://www.yysls.cn/news/update/20260924/40412_1314982.html", "file": "banner_51_2026924_285.jpg"}, {"id": 52, "season": "南吕相和", "vname": "长乐夜未央", "ver": "2.9.0", "date": "2026.10.23", "slogan": "销骨生欢｜来饲贪肠", "url": "https://www.yysls.cn/news/update/20261023/40412_1317532.html", "file": "banner_52_20261023_290.jpg"}, {"id": 53, "season": "南吕相和", "vname": "长乐夜未央", "ver": "2.9.0B", "date": "2026.10.30", "slogan": "天地吟思｜烟霞醉魂", "url": "https://www.yysls.cn/news/update/20261030/40412_1318171.html", "file": "banner_53_20261030_290B.jpg"}, {"id": 54, "season": "南吕相和", "vname": "长乐夜未央", "ver": "2.9.5A", "date": "2026.11.6", "slogan": "人间浮幻｜哀乐何情", "url": "https://www.yysls.cn/news/update/20261106/40412_1318985.html", "file": "banner_54_2026116_295A.jpg"}], "seasons": [{"name": "黄钟长鸣", "range": "24.12.27 – 25.3.28", "color": "#B8860B"}, {"name": "夹钟并作", "range": "25.3.28 – 6.20", "color": "#534AB7"}, {"name": "蕤宾同音", "range": "25.6.20 – 9.26", "color": "#0F6E56"}, {"name": "南吕传响", "range": "25.9.26 – 12.27", "color": "#C0563F"}, {"name": "黄钟正响", "range": "25.12.27 – 26.3.27", "color": "#B8860B"}, {"name": "夹钟奏雅", "range": "26.3.27 – 6.26", "color": "#534AB7"}, {"name": "蕤宾叠奏", "range": "26.6.26 – 9.24", "color": "#0F6E56"}, {"name": "南吕相和", "range": "26.9.24 – 今", "color": "#C0563F"}], "test": [{"name": "蕤宾测试", "note": "技术性封测 · PC · 约1000人", "date": "2023.6.9 – 6.11"}, {"name": "黄钟测试", "note": "限量删档 · PC · 1.5万资格", "date": "2023.12.15 – 12.22"}, {"name": "仲吕测试", "note": "内测", "date": "2024.5.31 – 6.22"}, {"name": "夷则测试", "note": "限量计费删档 · 双端互通", "date": "2024.8.28 – 9.1"}], "maps": [{"n": "河西", "v": "明月照玉门", "q": "风起于大漠 / 风悬于九霄 / 风归于朗月"}, {"n": "不见山", "v": "我行山川异", "q": "见天机于隐岳 / 见争鸣于绝顶 / 见奔流于回响"}, {"n": "滹沱", "v": "饮马渡秋水", "q": ""}, {"n": "皇宫", "v": "宫阙日初升", "q": ""}, {"n": "青州", "v": "海岱有朋来", "q": ""}, {"n": "周年庆版本", "v": "见奔流于回响", "q": "六字版本名"}, {"n": "江南", "v": "风生水起少年游", "q": ""}]};
+const KEY='yy16s_banner_v3';
+const LU={'黄钟':'农历十一月','夹钟':'农历二月','蕤宾':'农历五月','南吕':'农历八月'};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');return Array.isArray(j)?j:clone(DEFAULT.notices)}catch(e){return clone(DEFAULT.notices)}}
+let notices=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(notices))}catch(e){alert('保存失败：'+e.message)}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+const VC={};
+DEFAULT.notices.forEach(n=>{if(!VC[n.vname]){const i=Object.keys(VC).length,h=(i*137.508)%360;VC[n.vname]=['hsl('+Math.round(h)+',48%,91%)','hsl('+Math.round(h)+',54%,30%)']}});
+function vc(n){if(!VC[n]){let s=0;for(const c of String(n))s=(s*31+c.charCodeAt(0))>>>0;const h=s%360;VC[n]=['hsl('+h+',48%,91%)','hsl('+h+',54%,30%)']}return VC[n]}
+function lunarOf(n){for(const k in LU)if(String(n).indexOf(k)>=0)return LU[k];return ''}
+function lnk(n){return '<a class="lnk-inline" href="'+esc(n.url)+'" target="_blank" rel="noopener" title="打开原公告">🔗</a>'}
+function eddl(n){return '<span class="hover-acts"><button class="act ed" onclick="editItem('+n.id+')" title="修改">✏️</button><button class="act dl" onclick="delItem('+n.id+')" title="删除">🗑</button></span>'}
+
+function renderGallery(){
+  let h='';
+  DEFAULT.seasons.forEach((s,si)=>{
+    const items=notices.filter(n=>n.season===s.name);
+    if(!items.length)return;
+    h+='<div class="season-head" style="--sc:'+s.color+'"><span class="idx">'+(si+1).toString().padStart(2,'0')+'</span><span class="nm">'+esc(s.name)+'</span><span class="rg">'+esc(s.range)+'</span><span class="ct">'+items.length+' 条公告</span></div><div class="grid">';
+    items.forEach(n=>{
+      const c=vc(n.vname),sp=(n.slogan||'').split('｜');
+      h+='<figure class="card"><div class="imgwrap" onclick="openLB('+n.id+')"><img src="banners/'+esc(n.file)+'" loading="lazy"><span class="zoom">⤢</span></div>'
+        +'<figcaption><div class="slo"><b>'+esc(sp[0]||'')+'</b><b>'+esc(sp[1]||'')+'</b></div>'
+        +'<div class="meta"><span class="dt">'+esc(n.date)+'</span><span class="vr">'+esc(n.ver)+'</span><span class="vn" style="background:'+c[0]+';color:'+c[1]+'">'+esc(n.vname)+'</span>'+lnk(n)+eddl(n)+'</div></figcaption></figure>';
+    });
+    h+='</div>';
+  });
+  document.getElementById('v-gallery').innerHTML=h;
+}
+function renderTimeline(){
+  let h='<div class="tl-sub"><div class="hero"><h1>燕云十六声 · 版本时间轴</h1><div class="sub">8 大赛季 × '+notices.length+' 条更新，按十二律命名 · 左列前四、右列后四</div></div>';
+  h+='<div class="tl-blk">测试期 · 无赛季</div><div class="tl-tests">';
+  DEFAULT.test.forEach(t=>{h+='<div class="tl-tcard"><div class="tl-tn">'+esc(t.name)+'</div><div class="tl-td">'+esc(t.date)+'</div><div class="tl-tx">'+esc(t.note)+'</div></div>'});
+  h+='</div><div class="tl-blk">正式赛季（左：前四　右：后四）</div><div class="tl-cols"><div class="col">';
+  const col=(list)=>{let x='';list.forEach(s=>{
+    const ns=notices.filter(n=>n.season===s.name);
+    if(!ns.length)return;
+    const lu=lunarOf(s.name);
+    x+='<section class="tl-season" style="--sc:'+s.color+'"><div class="tl-sh"><div class="tl-sname">'+esc(s.name)+(lu?'<small>'+lu+'</small>':'')+'</div><div class="tl-srange">'+esc(s.range)+'</div></div><div class="tl-body">';
+    const vg={},order=[];
+    ns.forEach(n=>{if(!(n.vname in vg)){vg[n.vname]=[];order.push(n.vname)}vg[n.vname].push(n)});
+    order.forEach(vn=>{
+      x+='<div class="tl-ver"><div class="tl-vh"><span class="tl-vname">'+esc(vn)+'</span></div><div class="tl-ups">';
+      vg[vn].forEach(n=>{x+='<div class="tl-upd"><span class="tl-slogan">'+esc(String(n.slogan||'').replace(/｜/g,' '))+'</span><span class="tl-uv">'+esc(n.ver)+'</span><span class="tl-ud">'+esc(n.date)+'</span><a class="lnk-inline" href="'+esc(n.url)+'" target="_blank" rel="noopener" title="打开原公告">🔗</a><span class="tl-acts"><button class="act ed" onclick="editItem('+n.id+')" title="修改">✏️</button><button class="act dl" onclick="delItem('+n.id+')" title="删除">🗑</button></span></div>'});
+      x+='</div></div>';
+    });
+    x+='</div></section>';
+  });return x};
+  h+=col(DEFAULT.seasons.slice(0,4))+'</div><div class="col">'+col(DEFAULT.seasons.slice(4));
+  h+='<section class="theme-sec"><div class="tl-blk" style="margin-top:0">版本名 → 地图大主题</div><div class="theme-note">据《燕子大版本的取名艺术》整理 · 每期大版本用一个诗意名对应其地图主题</div><div class="themes">';
+  DEFAULT.maps.forEach(m=>{const q=String(m.q||'');const qh=q.indexOf('/')>=0?q.split('/').map(s=>esc(s.trim())).filter(Boolean).join('<br>'):esc(q);
+    h+='<div class="trow"><div class="tmap">'+esc(m.n)+'</div><div class="tver">'+esc(m.v)+'</div><div class="tq">'+qh+'</div></div>'});
+  h+='</div></section></div></div></div>';
+  document.getElementById('v-timeline').innerHTML=h;
+}
+function renderAll(){renderGallery();renderTimeline()}
+function findN(id){return notices.find(n=>n.id===id)}
+
+const lb=document.getElementById('lb');
+function openLB(id){const n=findN(id);if(!n)return;
+  document.getElementById('lb-img').src='banners/'+n.file;
+  document.getElementById('lb-slo').textContent=(n.slogan||'').replace('｜',' ');
+  document.getElementById('lb-meta').innerHTML=esc(n.date)+' · '+esc(n.ver)+' · '+esc(n.vname)+'　<a href="'+esc(n.url)+'" target="_blank" rel="noopener">打开原公告 ↗</a>';
+  lb.classList.add('on')}
+function closeLB(){lb.classList.remove('on');document.getElementById('lb-img').src=''}
+document.getElementById('lb-close').onclick=closeLB;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+
+const em=document.getElementById('em');let editingId=null;
+function editItem(id){const n=findN(id);if(!n)return;editingId=id;
+  document.getElementById('f-slogan').value=n.slogan||'';
+  document.getElementById('f-vname').value=n.vname||'';
+  document.getElementById('f-ver').value=n.ver||'';
+  document.getElementById('f-date').value=n.date||'';
+  document.getElementById('f-url').value=n.url||'';
+  const sel=document.getElementById('f-season');sel.innerHTML=DEFAULT.seasons.map(s=>'<option value="'+esc(s.name)+'">'+esc(s.name)+'</option>').join('');sel.value=n.season;
+  em.classList.add('on')}
+function closeEM(){em.classList.remove('on');editingId=null}
+document.getElementById('f-cancel').onclick=closeEM;
+em.addEventListener('click',e=>{if(e.target===em)closeEM()});
+document.getElementById('f-save').onclick=()=>{
+  const n=findN(editingId);if(!n)return;
+  n.slogan=document.getElementById('f-slogan').value.trim();
+  n.vname=document.getElementById('f-vname').value.trim();
+  n.ver=document.getElementById('f-ver').value.trim();
+  n.date=document.getElementById('f-date').value.trim();
+  n.url=document.getElementById('f-url').value.trim();
+  n.season=document.getElementById('f-season').value;
+  save();renderAll();closeEM()};
+function delItem(id){const n=findN(id);if(!n)return;
+  if(!confirm('确定删除这条公告吗？\n'+n.date+' · '+n.vname+' · '+n.slogan+'\n\n（可用「恢复默认」还原）'))return;
+  notices=notices.filter(x=>x.id!==id);save();renderAll()};
+
+document.getElementById('btn-export').onclick=()=>{
+  const blob=new Blob([JSON.stringify(notices,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='燕云公告数据_已修改.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('btn-reset').onclick=()=>{
+  if(!confirm('恢复默认会清除你在本机的所有修改与删除，确定吗？'))return;
+  localStorage.removeItem(KEY);notices=clone(DEFAULT.notices);renderAll()};
+
+document.querySelectorAll('.tab[data-v]').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab[data-v]').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  t.classList.add('on');
+  document.getElementById('v-'+(t.dataset.v==='gallery'?'gallery':'timeline')).classList.add('on');
+  document.getElementById('tipbar').innerHTML=t.dataset.v==='gallery'
+    ?'💡 图鉴：点图片看大图；版本名后 <b>🔗</b> 直接打开官网，鼠标移到卡片上显示 <b>✏️ / 🗑</b>。改动保存在本机浏览器。'
+    :'💡 时间轴：每条更新后有 <b>🔗</b>，鼠标移到条目上显示 <b>✏️ / 🗑</b>，与图鉴共用同一份数据，改一处两边同步。';
+  window.scrollTo(0,0)
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLB();closeEM()}});
+renderAll();
+</script></body></html>

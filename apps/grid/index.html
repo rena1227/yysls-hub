@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燕云 · 图片归纳册</title>
+<style>
+  :root{
+    --bg:#f4efe4;
+    --paper:#fffdf8;
+    --ink:#26221e;
+    --muted:#8b8275;
+    --line:#e3dac9;
+    --line-strong:#cfc3ac;
+    --accent:#9c3c33;
+    --accent-soft:#f7e9e5;
+    --jade:#3f6b5f;
+    --jade-soft:#e7f0ea;
+    --shadow:0 10px 30px rgba(60,45,25,.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    font-size:14px;
+    line-height:1.5;
+  }
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;gap:16px;
+    padding:14px 22px;
+    background:rgba(255,253,248,.94);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+  .brand h1{font-size:19px;margin:0;letter-spacing:2px;font-weight:650}
+  .brand .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:4px;background:var(--accent);color:#fff;
+    font-size:12px;letter-spacing:0;
+  }
+  .brand small{color:var(--muted);font-size:12px}
+  .stat{color:var(--muted);font-size:12px;white-space:nowrap}
+  .stat b{color:var(--accent);font-size:14px}
+
+  .btn{
+    border:1px solid var(--line-strong);
+    background:var(--paper);
+    padding:7px 12px;border-radius:7px;
+    font-size:13px;transition:.16s;
+    white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#87332b}
+  .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+  .btn.ghost:hover{background:var(--line);color:var(--ink)}
+  .btn.danger:hover{border-color:#b3261e;color:#b3261e;background:#fdecea}
+
+  .tip{
+    margin:14px 22px 0;padding:9px 13px;
+    background:var(--jade-soft);border:1px solid #d4e3d9;border-radius:8px;
+    color:#3c5c52;font-size:12px;
+  }
+  .tip b{color:var(--jade)}
+
+  .board-wrap{
+    margin:14px 22px 30px;
+    overflow:auto;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    max-height:calc(100vh - 170px);
+  }
+  table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+  th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top}
+
+  thead th{
+    position:relative;z-index:20;will-change:transform;
+    background:#f8f3e9;
+    padding:0;text-align:left;font-weight:600;
+    box-shadow:0 3px 6px rgba(60,45,25,.07);
+  }
+  thead th.corner{
+    z-index:31;min-width:132px;width:132px;
+    background:#efe7d8;
+    padding:12px 14px;
+    color:#6d6356;font-size:12px;font-weight:600;letter-spacing:1px;
+  }
+  .col-head{
+    position:relative;min-width:120px;width:120px;
+    padding:11px 34px 11px 13px;
+  }
+  .head-name{font-size:13px;line-height:1.3;word-break:break-all}
+  .head-meta{font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}
+  .col-head,.row-head{cursor:grab}
+  .col-head:active,.row-head:active{cursor:grabbing}
+  .col-head.drag-source,.row-head.drag-source{opacity:.4}
+  .col-head.drop-target,.row-head.drop-target{
+    outline:2px solid var(--accent);outline-offset:-2px;background:var(--accent-soft);
+  }
+
+  tbody th{
+    position:relative;z-index:15;will-change:transform;
+    background:#faf6ed;
+    min-width:132px;width:132px;padding:0;text-align:left;font-weight:600;
+    box-shadow:3px 0 6px rgba(60,45,25,.07);
+  }
+  .row-head{position:relative;padding:11px 34px 11px 13px;min-height:142px}
+
+  .head-actions{
+    position:absolute;top:6px;right:5px;display:flex;gap:2px;
+    opacity:0;transition:opacity .15s;
+  }
+  th:hover .head-actions{opacity:1}
+  .mini{
+    width:23px;height:23px;border:1px solid transparent;border-radius:5px;
+    background:rgba(255,255,255,.9);color:var(--muted);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;line-height:1;padding:0;
+  }
+  .mini:hover{color:var(--accent);border-color:var(--accent)}
+  .mini.del:hover{color:#b3261e;border-color:#b3261e}
+
+  td.cell{
+    width:120px;min-width:120px;height:142px;
+    padding:9px;background:var(--paper);
+    transition:background .15s,box-shadow .15s;
+    position:relative;
+  }
+  td.cell:hover{background:#fffefa}
+  td.cell.dragover{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+  .cell-inner{min-height:122px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+
+  .empty-hint{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:122px;
+    border:1px dashed var(--line-strong);border-radius:7px;
+    color:#b6ab98;font-size:11px;text-align:center;
+    cursor:pointer;transition:.15s;
+  }
+  .empty-hint:hover{border-color:var(--accent);color:var(--accent);background:#fffaf7}
+
+  .img-item{
+    position:relative;width:100px;
+    background:transparent;cursor:grab;
+  }
+  .img-item:active{cursor:grabbing}
+  .img-thumb{
+    position:relative;width:100px;height:100px;border-radius:7px;
+    overflow:hidden;border:1px solid var(--line);
+    background:#eee;
+  }
+  .img-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .img-item .note-flag{
+    position:absolute;left:0;bottom:0;right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+    color:#fff;font-size:11px;padding:8px 4px 3px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    pointer-events:none;transition:opacity .15s;
+  }
+  .img-actions{
+    position:absolute;left:0;right:0;bottom:0;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    height:30px;padding:0 0 4px;
+    background:linear-gradient(transparent,rgba(20,14,8,.66));
+    border-radius:0 0 7px 7px;
+    opacity:0;transition:opacity .15s;
+  }
+  .img-item:hover .img-actions{opacity:1}
+  .img-item:hover .note-flag{opacity:0}
+  .img-actions .mini{
+    background:rgba(255,255,255,.96);width:26px;height:26px;font-size:13px;
+    border-color:var(--line-strong);
+  }
+  .img-actions .mini.edit:hover{color:var(--accent);border-color:var(--accent)}
+  .img-actions .mini.del{background:#b3261e;color:#fff;border-color:#b3261e}
+  .img-actions .mini.del:hover{background:#8c1d17;color:#fff}
+
+  .add-head{
+    background:#fbf8f0;text-align:center;vertical-align:middle;
+  }
+  .add-btn{
+    width:100%;height:100%;min-height:126px;
+    border:0;background:transparent;color:#a89c88;
+    font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .add-btn:hover{color:var(--accent);background:var(--accent-soft)}
+  thead .add-btn{min-height:62px}
+  .add-btn span{font-size:17px;line-height:1}
+
+  .lightbox{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:rgba(24,20,16,.86);
+    grid-template-columns:minmax(0,1fr) 300px;
+    column-gap:84px;row-gap:16px;
+    align-items:end;justify-items:center;
+    padding:30px 30px 30px 96px;
+  }
+  .lightbox.open{display:grid}
+  .lb-stage{position:relative;max-width:100%;max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:12px;justify-self:center}
+  .lb-stage img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:20px;
+  }
+  .lb-nav:hover{background:rgba(255,255,255,.25)}
+  .lb-prev{left:-58px}.lb-next{right:-58px}
+  .lb-panel{
+    width:100%;max-width:300px;max-height:calc(100vh - 110px);overflow:auto;
+    background:var(--paper);border-radius:10px;padding:18px;
+    display:flex;flex-direction:column;gap:12px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  .lb-panel h3{margin:0;font-size:15px}
+  .lb-panel label{font-size:12px;color:var(--muted)}
+  .lb-panel textarea{
+    width:100%;min-height:90px;resize:vertical;
+    border:1px solid var(--line-strong);border-radius:7px;padding:9px;background:#fff;
+  }
+  .lb-panel .meta{font-size:11px;color:var(--muted);word-break:break-all}
+  .lb-close{
+    position:fixed;top:18px;right:22px;z-index:101;
+    border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;
+    width:36px;height:36px;border-radius:50%;font-size:19px;
+  }
+  .lb-close:hover{background:rgba(255,255,255,.25)}
+
+  @media (max-width:960px){
+    .lightbox{padding:18px;grid-template-columns:minmax(0,1fr);row-gap:14px;align-items:center}
+    .lb-panel{max-width:none;max-height:none}
+    .lb-stage img{max-height:58vh}
+    .lb-prev{left:6px}.lb-next{right:6px}
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;
+    font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:200;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .rename-input{
+    width:calc(100% - 4px);border:1px solid var(--accent);border-radius:5px;
+    padding:4px 6px;background:#fff;font-size:13px;outline:none;
+  }
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="seal">燕</span>
+    <h1>图片归纳册</h1>
+    <small>地图 × 玩法</small>
+  </div>
+  <div class="stat">共 <b id="totalCount">0</b> 张图片</div>
+  <button class="btn" id="btnExport">导出备份</button>
+  <button class="btn" id="btnImport">导入备份</button>
+  <button class="btn danger" id="btnClear">清空图片</button>
+  <input type="file" id="importFile" accept="application/json" class="hidden">
+</div>
+
+<div class="tip">
+  <b>用法：</b> 把电脑里的图片直接拖到对应格子；也可以点空格子选图。图片可再拖到别的格子移动。
+  鼠标悬停表头可 <b>改名 / 删除</b>，悬停图片可 <b>写备注 / 删除</b>。图片存成真实文件，保存在工作区的「图片库」文件夹，不会因刷新丢失。
+</div>
+
+<div class="board-wrap" id="boardWrap">
+  <table id="grid"></table>
+</div>
+
+<input type="file" id="filePicker" accept="image/*" multiple class="hidden">
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">×</button>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext">›</button>
+  </div>
+  <div class="lb-panel">
+    <h3>图片详情</h3>
+    <label for="lbNote">备注 / 收集位置</label>
+    <textarea id="lbNote" placeholder="例如：清河 · 神仙渡 屋顶宝箱"></textarea>
+    <div class="meta" id="lbMeta"></div>
+    <button class="btn danger" id="lbDelete">删除这张图片</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  const API = '';
+  let STATIC_MODE = false;   // 运行时探测：本机「燕云中枢」里有服务即可写；静态托管时降级只读
+  const CONFIG_KEY = 'yanyun-grid-config-v1';
+
+  const DEFAULT_COLS = ['清河','开封','河西','不见山','青州','江南','未央城']
+    .map((name,i)=>({id:'c'+i,name}));
+  const DEFAULT_ROWS = ['区域寻宝','妙妙喵','妙妙庙','前尘追溯','五音']
+    .map((name,i)=>({id:'r'+i,name}));
+
+  let state = { rows:[], cols:[], images:[], config:null };
+  const urlCache = new Map();
+  let pendingCell = null;
+  let lbIndex = -1;
+  let lbList = [];
+  let toastTimer = null;
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+  function toast(msg){
+    const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+  }
+
+  /* ---------- storage (真实文件，由本地服务保存) ---------- */
+  /* 探测：能连上 /api/state 就是本机中枢（可写）；否则是静态托管（只读，读 data/ 快照） */
+  async function probeMode(){
+    try{
+      const r = await fetch('/api/state', {cache:'no-store'});
+      STATIC_MODE = !r.ok;
+    }catch(e){ STATIC_MODE = true; }
+    const tip = document.getElementById('roTip');
+    if(tip) tip.style.display = STATIC_MODE ? '' : 'none';
+  }
+  async function api(path, opts){
+    if(STATIC_MODE){
+      if(path === '/api/state'){
+        const r = await fetch('./data/state.json', {cache:'no-store'});
+        if(!r.ok) throw new Error('线上数据缺失');
+        return r.json();
+      }
+      throw new Error('线上版只读，改动请在本机「燕云中枢」里做');
+    }
+    const res = await fetch(API+path, opts);
+    if(!res.ok) throw new Error('服务返回 '+res.status);
+    return res.json();
+  }
+  const postJSON = (path,obj)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
+
+  function loadConfig(){
+    try{
+      const raw = localStorage.getItem(CONFIG_KEY);
+      if(raw){
+        const c = JSON.parse(raw);
+        if(Array.isArray(c.rows) && Array.isArray(c.cols)) return {rows:c.rows,cols:c.cols};
+      }
+    }catch(e){}
+    return {rows:DEFAULT_ROWS.map(o=>({...o})), cols:DEFAULT_COLS.map(o=>({...o}))};
+  }
+  function saveConfig(){
+    try{ localStorage.setItem(CONFIG_KEY, JSON.stringify({rows:state.rows,cols:state.cols})); }
+    catch(e){}
+    postJSON('/api/config',{rows:state.rows,cols:state.cols}).catch(e=>toast('表头保存失败：'+e.message));
+  }
+  async function putImage(rec){
+    const src = await blobToDataURL(rec.blob);
+    const saved = await postJSON('/api/upload',{
+      id:rec.id,rowId:rec.rowId,colId:rec.colId,name:rec.name,
+      note:rec.note||'',createdAt:rec.createdAt||Date.now(),src
+    });
+    rec.file = saved.file; rec.type = saved.type;
+    return saved;
+  }
+  async function updateImage(rec){
+    await postJSON('/api/update',{id:rec.id,rowId:rec.rowId,colId:rec.colId,note:rec.note||''});
+  }
+  async function removeImage(id){
+    await postJSON('/api/delete',{id});
+    const u = urlCache.get(id);
+    if(u){ URL.revokeObjectURL(u); urlCache.delete(id); }
+  }
+  function imgURL(rec){
+    if(STATIC_MODE) return './data/files/' + encodeURIComponent(rec.file || (rec.id + '.png'));
+    return API+'/api/image/'+encodeURIComponent(rec.id);
+  }
+  async function clearAllImages(){ await postJSON('/api/clear',{}); }
+
+  /* ---------- rendering ---------- */
+  function syncFreeze(){
+    const wrap = $('#boardWrap');
+    if(!wrap) return;
+    const sx = wrap.scrollLeft, sy = wrap.scrollTop;
+    wrap.querySelectorAll('thead th').forEach(th=>{
+      th.style.transform = `translateY(${sy}px)`;
+    });
+    const corner = wrap.querySelector('thead th.corner');
+    if(corner) corner.style.transform = `translate(${sx}px, ${sy}px)`;
+    wrap.querySelectorAll('tbody th').forEach(th=>{
+      th.style.transform = `translateX(${sx}px)`;
+    });
+  }
+
+  function render(){
+    const grid = $('#grid');
+    const colCount = state.cols.length;
+    grid.style.width = (132 + colCount*120 + 130) + 'px';
+
+    let html = '<thead><tr><th class="corner">玩法 ＼ 地图</th>';
+    state.cols.forEach(c=>{
+      const n = state.images.filter(i=>i.colId===c.id).length;
+      html += `<th class="col-head" data-col="${esc(c.id)}" draggable="true" title="拖动可调整地图顺序">
+        <div class="head-name">⋮⋮ ${esc(c.name)}</div>
+        <div class="head-meta">${n} 张</div>
+        <div class="head-actions">
+          <button class="mini edit" title="改名" data-act="edit-col" data-id="${esc(c.id)}">✎</button>
+          <button class="mini del" title="删除该地图" data-act="del-col" data-id="${esc(c.id)}">✕</button>
+        </div></th>`;
+    });
+    html += `<th class="add-head"><button class="add-btn" data-act="add-col"><span>＋</span> 添加地图</button></th></tr></thead><tbody>`;
+
+    state.rows.forEach(r=>{
+      const n = state.images.filter(i=>i.rowId===r.id).length;
+      html += `<tr><th class="row-head" data-row="${esc(r.id)}" draggable="true" title="拖动可调整玩法顺序">
+        <div class="head-name">⋮⋮ ${esc(r.name)}</div>
+        <div class="head-meta">${n} 张</div>
+        <div class="head-actions">
+          <button class="mini edit" title="改名" data-act="edit-row" data-id="${esc(r.id)}">✎</button>
+          <button class="mini del" title="删除该玩法" data-act="del-row" data-id="${esc(r.id)}">✕</button>
+        </div></th>`;
+      state.cols.forEach(c=>{
+        html += `<td class="cell" data-row="${esc(r.id)}" data-col="${esc(c.id)}"></td>`;
+      });
+      html += `<td class="add-head"></td></tr>`;
+    });
+
+    html += `<tr><th class="add-head"><button class="add-btn" data-act="add-row"><span>＋</span> 添加玩法</button></th>`;
+    for(let i=0;i<colCount;i++) html += '<td class="add-head"></td>';
+    html += '<td class="add-head"></td></tr></tbody>';
+
+    grid.innerHTML = html;
+    state.rows.forEach(r=>state.cols.forEach(c=>renderCell(r.id,c.id)));
+    $('#totalCount').textContent = state.images.length;
+    syncFreeze();
+  }
+
+  function renderCell(rowId,colId){
+    const cell = document.querySelector(`.cell[data-row="${CSS.escape(rowId)}"][data-col="${CSS.escape(colId)}"]`);
+    if(!cell) return;
+    const list = state.images.filter(i=>i.rowId===rowId && i.colId===colId);
+    if(!list.length){
+      cell.innerHTML = '<div class="cell-inner"><div class="empty-hint">拖入图片<br>或点击选图</div></div>';
+      return;
+    }
+    cell.innerHTML = '<div class="cell-inner">' + list.map(im=>`
+      <div class="img-item" draggable="true" data-id="${esc(im.id)}" title="${esc(im.name)}">
+        <div class="img-thumb">
+          <img src="${esc(imgURL(im))}" alt="">
+          ${im.note?`<div class="note-flag">${esc(im.note)}</div>`:''}
+        </div>
+        <div class="img-actions">
+          <button class="mini edit" title="编辑备注" data-act="edit-img" data-id="${esc(im.id)}">✎</button>
+          <button class="mini del" title="删除图片" data-act="del-img" data-id="${esc(im.id)}">✕</button>
+        </div>
+      </div>`).join('') + '</div>';
+  }
+
+  function refreshHeaders(){
+    state.cols.forEach(c=>{
+      const th = document.querySelector(`.col-head[data-col="${CSS.escape(c.id)}"] .head-meta`);
+      if(th) th.textContent = state.images.filter(i=>i.colId===c.id).length + ' 张';
+    });
+    state.rows.forEach(r=>{
+      const th = document.querySelector(`.row-head[data-row="${CSS.escape(r.id)}"] .head-meta`);
+      if(th) th.textContent = state.images.filter(i=>i.rowId===r.id).length + ' 张';
+    });
+    $('#totalCount').textContent = state.images.length;
+  }
+
+  /* ---------- header actions ---------- */
+  function renameHeader(kind,id){
+    const sel = kind==='col'
+      ? `.col-head[data-col="${CSS.escape(id)}"]`
+      : `.row-head[data-row="${CSS.escape(id)}"]`;
+    const th = document.querySelector(sel);
+    if(!th) return;
+    const nameEl = th.querySelector('.head-name');
+    const obj = (kind==='col'?state.cols:state.rows).find(x=>x.id===id);
+    const old = obj ? obj.name : '';
+    nameEl.innerHTML = `<input class="rename-input" value="${esc(old)}">`;
+    const input = nameEl.querySelector('input');
+    input.focus(); input.select();
+    let done = false;
+    const commit = save => {
+      if(done) return; done = true;
+      const val = input.value.trim();
+      if(save && val && obj){ obj.name = val; saveConfig(); }
+      render();
+    };
+    input.addEventListener('keydown', e=>{
+      if(e.key==='Enter'){ e.preventDefault(); commit(true); }
+      if(e.key==='Escape'){ e.preventDefault(); commit(false); }
+    });
+    input.addEventListener('blur', ()=>commit(true));
+    input.addEventListener('click', e=>e.stopPropagation());
+  }
+
+  async function deleteHeader(kind,id){
+    const arr = kind==='col'?state.cols:state.rows;
+    const obj = arr.find(x=>x.id===id);
+    if(!obj) return;
+    const affected = state.images.filter(i => kind==='col' ? i.colId===id : i.rowId===id);
+    if(affected.length && !confirm(`「${obj.name}」下有 ${affected.length} 张图片，删除后这些图片也会一起删除。确定继续？`)) return;
+    if(!affected.length && !confirm(`确定删除「${obj.name}」？`)) return;
+    for(const im of affected) await removeImage(im.id);
+    state.images = state.images.filter(i => kind==='col' ? i.colId!==id : i.rowId!==id);
+    const idx = arr.findIndex(x=>x.id===id);
+    if(idx>=0) arr.splice(idx,1);
+    saveConfig(); render();
+    toast('已删除「'+obj.name+'」');
+  }
+
+  function addHeader(kind){
+    const arr = kind==='col'?state.cols:state.rows;
+    const def = kind==='col' ? '新地图' : '新玩法';
+    const name = prompt(kind==='col'?'新地图名称：':'新玩法名称：', def);
+    if(name===null) return;
+    const finalName = name.trim() || def;
+    arr.push({id:uid(), name:finalName});
+    saveConfig(); render();
+    toast('已添加「'+finalName+'」');
+  }
+
+  /* ---------- image actions ---------- */
+  async function addFiles(files,rowId,colId){
+    let added = 0;
+    for(const f of files){
+      if(!f.type || !f.type.startsWith('image/')) continue;
+      const rec = {
+        id:uid(), rowId, colId, name:f.name, type:f.type,
+        blob:f, note:'', createdAt:Date.now()
+      };
+      await putImage(rec);
+      state.images.push(rec);
+      added++;
+    }
+    if(added){
+      renderCell(rowId,colId); refreshHeaders();
+      toast(`已存入 ${added} 张图片`);
+    }else{
+      toast('没有识别到图片文件');
+    }
+  }
+
+  function imageWhere(im){
+    const c = state.cols.find(x=>x.id===im.colId);
+    const r = state.rows.find(x=>x.id===im.rowId);
+    return `${c?c.name:'未知地图'} · ${r?r.name:'未知玩法'}`;
+  }
+
+  async function deleteImage(id){
+    const im = state.images.find(x=>x.id===id);
+    if(!im) return;
+    if(!confirm(`确定删除这张图片吗？\n\n位置：${imageWhere(im)}\n文件：${im.name}\n\n删除后无法恢复。`)) return;
+    await removeImage(id);
+    state.images = state.images.filter(x=>x.id!==id);
+    renderCell(im.rowId,im.colId); refreshHeaders();
+    if($('#lightbox').classList.contains('open')) closeLightbox();
+    toast('图片已删除');
+  }
+
+  function noteImage(id){
+    const im = state.images.find(x=>x.id===id);
+    if(!im) return;
+    const val = prompt('备注 / 收集位置：', im.note||'');
+    if(val===null) return;
+    im.note = val.trim();
+    updateImage(im).then(()=>{ renderCell(im.rowId,im.colId); toast('备注已保存'); });
+  }
+
+  /* ---------- lightbox ---------- */
+  function openLightbox(id){
+    lbList = state.images.slice();
+    lbIndex = lbList.findIndex(i=>i.id===id);
+    if(lbIndex<0) return;
+    $('#lightbox').classList.add('open');
+    showLightbox();
+  }
+  function showLightbox(){
+    const im = lbList[lbIndex];
+    if(!im) return;
+    $('#lbImg').src = imgURL(im);
+    $('#lbNote').value = im.note||'';
+    const row = state.rows.find(r=>r.id===im.rowId);
+    const col = state.cols.find(c=>c.id===im.colId);
+    $('#lbMeta').textContent = `${col?col.name:'?'} · ${row?row.name:'?'}　|　${im.name}　|　${lbIndex+1}/${lbList.length}`;
+    $('#lbPrev').style.visibility = lbList.length>1?'visible':'hidden';
+    $('#lbNext').style.visibility = lbList.length>1?'visible':'hidden';
+  }
+  function closeLightbox(){ $('#lightbox').classList.remove('open'); $('#lbImg').src=''; }
+  function moveLightbox(step){
+    if(!lbList.length) return;
+    const im = lbList[lbIndex];
+    if(im && im.note !== $('#lbNote').value){ im.note = $('#lbNote').value; updateImage(im); }
+    lbIndex = (lbIndex + step + lbList.length) % lbList.length;
+    showLightbox();
+  }
+
+  /* ---------- backup ---------- */
+  function blobToDataURL(blob){
+    return new Promise((res,rej)=>{
+      const r = new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+  async function imageToDataURL(im){
+    const res = await fetch(imgURL(im));
+    if(!res.ok) throw new Error('读取图片失败');
+    return await blobToDataURL(await res.blob());
+  }
+  function dataURLToBlob(s){
+    const [head,b64] = s.split(',');
+    const mime = (head.match(/:(.*?);/)||[])[1] || 'image/png';
+    const bin = atob(b64); const arr = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    return new Blob([arr],{type:mime});
+  }
+  async function exportBackup(){
+    if(!state.images.length && !confirm('当前没有图片，仍要导出表头结构备份吗？')) return;
+    toast('正在打包备份…');
+    const images = await Promise.all(state.images.map(async im=>({
+      id:im.id, rowId:im.rowId, colId:im.colId, name:im.name,
+      note:im.note, createdAt:im.createdAt, src:await imageToDataURL(im)
+    })));
+    const payload = {app:'yanyun-image-grid',version:1,exportedAt:new Date().toISOString(),
+      config:{rows:state.rows,cols:state.cols},images};
+    const blob = new Blob([JSON.stringify(payload)],{type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `燕云图片归纳册备份_${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    toast('备份已导出');
+  }
+  async function importBackup(file){
+    let payload;
+    try{ payload = JSON.parse(await file.text()); }
+    catch(e){ alert('备份文件解析失败：'+e.message); return; }
+    if(!payload || !payload.config || !Array.isArray(payload.config.rows) || !Array.isArray(payload.config.cols) || !Array.isArray(payload.images)){
+      alert('这不是有效的归纳册备份文件。'); return;
+    }
+    if(!confirm(`将导入 ${payload.images.length} 张图片，并覆盖当前全部内容。确定继续？`)) return;
+    toast('正在导入备份…');
+    try{
+      const out = await postJSON('/api/import',{
+        config:{rows:payload.config.rows,cols:payload.config.cols},
+        images:payload.images.filter(x=>x.src).map(raw=>({
+          id:raw.id||uid(), rowId:raw.rowId, colId:raw.colId,
+          name:raw.name||'image', note:raw.note||'',
+          createdAt:raw.createdAt||Date.now(), src:raw.src
+        }))
+      });
+      state.rows = payload.config.rows;
+      state.cols = payload.config.cols;
+      state.config = {rows:state.rows,cols:state.cols};
+      await loadFromServer();
+      render();
+      toast(`备份导入完成，共 ${out.count} 张`);
+    }catch(e){ toast('导入失败：'+e.message); }
+  }
+
+  /* ---------- events ---------- */
+  $('#grid').addEventListener('click', e=>{
+    const btn = e.target.closest('[data-act]');
+    if(btn){
+      const act = btn.dataset.act, id = btn.dataset.id;
+      if(act==='add-col') addHeader('col');
+      else if(act==='add-row') addHeader('row');
+      else if(act==='edit-col') renameHeader('col',id);
+      else if(act==='edit-row') renameHeader('row',id);
+      else if(act==='del-col') deleteHeader('col',id);
+      else if(act==='del-row') deleteHeader('row',id);
+      else if(act==='del-img') deleteImage(id);
+      else if(act==='edit-img') noteImage(id);
+      return;
+    }
+    const item = e.target.closest('.img-item');
+    if(item){ openLightbox(item.dataset.id); return; }
+    const cell = e.target.closest('.cell');
+    if(cell){
+      pendingCell = {rowId:cell.dataset.row, colId:cell.dataset.col};
+      $('#filePicker').value='';
+      $('#filePicker').click();
+    }
+  });
+
+  // 表头拖拽重排
+  let dragHead = null; // {kind:'col'|'row', id}
+
+  $('#grid').addEventListener('dragstart', e=>{
+    const head = e.target.closest('.col-head[data-col], .row-head[data-row]');
+    if(head){
+      dragHead = head.classList.contains('col-head')
+        ? {kind:'col', id:head.dataset.col}
+        : {kind:'row', id:head.dataset.row};
+      e.dataTransfer.setData('text/plain', 'head:'+dragHead.kind+':'+dragHead.id);
+      e.dataTransfer.effectAllowed = 'move';
+      head.classList.add('drag-source');
+      return;
+    }
+    const item = e.target.closest('.img-item');
+    if(!item) return;
+    e.dataTransfer.setData('text/plain', item.dataset.id);
+    e.dataTransfer.setData('application/x-yanyun-image', item.dataset.id);
+    e.dataTransfer.effectAllowed = 'move';
+    item.style.opacity = '.45';
+  });
+  $('#grid').addEventListener('dragend', e=>{
+    const item = e.target.closest('.img-item');
+    if(item) item.style.opacity='';
+    if(dragHead) dragHead=null;
+    document.querySelectorAll('.cell.dragover').forEach(c=>c.classList.remove('dragover'));
+    document.querySelectorAll('.drag-source,.drop-target').forEach(x=>x.classList.remove('drag-source','drop-target'));
+  });
+  $('#grid').addEventListener('dragover', e=>{
+    if(dragHead){
+      const target = dragHead.kind==='col'
+        ? e.target.closest('.col-head[data-col]')
+        : e.target.closest('.row-head[data-row]');
+      if(target){
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+        target.classList.add('drop-target');
+      }
+      return;
+    }
+    const cell = e.target.closest('.cell');
+    if(!cell) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    cell.classList.add('dragover');
+  });
+  $('#grid').addEventListener('dragleave', e=>{
+    const cell = e.target.closest('.cell');
+    if(cell && !cell.contains(e.relatedTarget)) cell.classList.remove('dragover');
+    const th = e.target.closest('.col-head,.row-head');
+    if(th && !th.contains(e.relatedTarget)) th.classList.remove('drop-target');
+  });
+  $('#grid').addEventListener('drop', async e=>{
+    document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+    if(dragHead){
+      const target = dragHead.kind==='col'
+        ? e.target.closest('.col-head[data-col]')
+        : e.target.closest('.row-head[data-row]');
+      if(target){
+        e.preventDefault();
+        const targetId = dragHead.kind==='col' ? target.dataset.col : target.dataset.row;
+        if(targetId !== dragHead.id){
+          const arr = dragHead.kind==='col' ? state.cols : state.rows;
+          const from = arr.findIndex(x=>x.id===dragHead.id);
+          const to = arr.findIndex(x=>x.id===targetId);
+          if(from>=0 && to>=0){
+            const [moved] = arr.splice(from,1);
+            arr.splice(to,0,moved);
+            saveConfig(); render();
+            toast(dragHead.kind==='col' ? '地图顺序已调整' : '玩法顺序已调整');
+          }
+        }
+      }
+      dragHead=null;
+      return;
+    }
+    const cell = e.target.closest('.cell');
+    if(!cell) return;
+    e.preventDefault(); cell.classList.remove('dragover');
+    const rowId = cell.dataset.row, colId = cell.dataset.col;
+
+    const movingId = e.dataTransfer.getData('application/x-yanyun-image');
+    if(movingId){
+      const im = state.images.find(x=>x.id===movingId);
+      if(im && (im.rowId!==rowId || im.colId!==colId)){
+        const oldRow=im.rowId, oldCol=im.colId;
+        im.rowId=rowId; im.colId=colId;
+        await updateImage(im);
+        renderCell(oldRow,oldCol); renderCell(rowId,colId); refreshHeaders();
+        toast('图片已移动');
+      }
+      return;
+    }
+    const files = Array.from(e.dataTransfer.files||[]);
+    if(files.length) await addFiles(files,rowId,colId);
+  });
+
+  $('#filePicker').addEventListener('change', async e=>{
+    if(!pendingCell || !e.target.files.length) return;
+    await addFiles(Array.from(e.target.files), pendingCell.rowId, pendingCell.colId);
+    pendingCell = null;
+  });
+
+  $('#boardWrap').addEventListener('scroll', syncFreeze, {passive:true});
+  window.addEventListener('resize', syncFreeze);
+
+  $('#btnExport').addEventListener('click', exportBackup);
+  $('#btnImport').addEventListener('click', ()=>{ $('#importFile').value=''; $('#importFile').click(); });
+  $('#importFile').addEventListener('change', async e=>{ if(e.target.files[0]) await importBackup(e.target.files[0]); });
+  $('#btnClear').addEventListener('click', async ()=>{
+    if(!confirm('确定清空所有图片？表头会保留。建议先导出备份。')) return;
+    await clearAllImages();
+    urlCache.clear();
+    state.images = [];
+    render(); toast('图片已清空');
+  });
+
+  $('#lbClose').addEventListener('click', closeLightbox);
+  // 点灰色背景也可关闭（点图片、详情面板、切换键不关）
+  $('#lightbox').addEventListener('click', e=>{
+    if(e.target === $('#lightbox')) closeLightbox();
+  });
+  $('#lbPrev').addEventListener('click', ()=>moveLightbox(-1));
+  $('#lbNext').addEventListener('click', ()=>moveLightbox(1));
+  $('#lbNote').addEventListener('change', ()=>{
+    const im = lbList[lbIndex];
+    if(im){ im.note=$('#lbNote').value; updateImage(im).then(()=>renderCell(im.rowId,im.colId)); }
+  });
+  $('#lbDelete').addEventListener('click', async ()=>{
+    const im = lbList[lbIndex];
+    if(!im) return;
+    if(!confirm(`确定删除这张图片吗？\n\n位置：${imageWhere(im)}\n文件：${im.name}\n\n删除后无法恢复。`)) return;
+    const row=im.rowId, col=im.colId;
+    await removeImage(im.id);
+    state.images = state.images.filter(x=>x.id!==im.id);
+    lbList = state.images.slice();
+    if(lbIndex>=lbList.length) lbIndex=lbList.length-1;
+    renderCell(row,col); refreshHeaders();
+    if(lbList.length) showLightbox(); else closeLightbox();
+    toast('图片已删除');
+  });
+  document.addEventListener('keydown', e=>{
+    if(!$('#lightbox').classList.contains('open')) return;
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') moveLightbox(-1);
+    if(e.key==='ArrowRight') moveLightbox(1);
+  });
+
+  /* ---------- init ---------- */
+  async function loadFromServer(){
+    const data = await api('/api/state');
+    if(!data) throw new Error('服务无响应');
+    if(data.config && Array.isArray(data.config.rows) && Array.isArray(data.config.cols)){
+      state.rows = data.config.rows; state.cols = data.config.cols;
+      state.config = {rows:state.rows,cols:state.cols};
+    }else{
+      const cfg = loadConfig();
+      state.rows = cfg.rows; state.cols = cfg.cols;
+      state.config = {rows:state.rows,cols:state.cols};
+      postJSON('/api/config',cfg).catch(()=>{});
+    }
+    state.images = Array.isArray(data.images) ? data.images : [];
+  }
+  (async function init(){
+    await probeMode();
+    try{
+      await loadFromServer();
+      render();
+    }catch(e){
+      document.body.innerHTML = '<div style="padding:40px;font-size:16px;line-height:1.8">无法连接本地存储服务。<br><br>请双击运行「<b>启动图片归纳册.command</b>」，它会启动服务并用浏览器打开本工具。<br><br>（错误信息：'+esc(e.message)+'）</div>';
+    }
+  })();
+})();
+</script>
+
+<style>
+  #roTip{position:fixed;left:14px;bottom:14px;z-index:9999;max-width:70vw;
+    background:rgba(33,29,24,.9);color:#f2e9d8;font:12px/1.5 -apple-system,"PingFang SC",sans-serif;
+    padding:7px 12px;border-radius:10px;box-shadow:0 8px 24px -14px rgba(0,0,0,.6);
+    opacity:.72;transition:opacity .18s,background .18s;}
+  #roTip:hover{opacity:1;}
+  #roTip.warn{background:#8f2c21;opacity:1;}
+</style>
+<div id="roTip" style="display:none">线上只读版 · 表头 / 图片的增删改请在本机「燕云中枢」里做</div>
+<script>
+(function(){
+  var t = document.getElementById('roTip'), timer = null;
+  window.addEventListener('unhandledrejection', function(e){
+    var msg = (e.reason && e.reason.message) || '操作失败';
+    t.textContent = msg; t.classList.add('warn');
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      t.textContent = '线上只读版 · 表头 / 图片的增删改请在本机「燕云中枢」里做';
+      t.classList.remove('warn');
+    }, 3200);
+  });
+})();
+</script>
+
+</body>
+</html>

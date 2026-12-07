@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燕云十六声 · 资料类</title>
+<style>
+:root{
+  --ink:#211d18;--ink2:#5b5b64;--line:#e6e6ea;--paper:#fafaf8;
+  --red:#B5322A;--font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f4f4f6;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:80;height:50px;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tb-in{max-width:1240px;margin:0 auto;height:50px;padding:0 20px;display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
+.tb-in::-webkit-scrollbar{display:none}
+.tb-brand{flex:0 0 auto;font-family:"Songti SC","STSong",serif;font-size:13.5px;font-weight:700;letter-spacing:.14em;color:#1c1c1f;white-space:nowrap}
+.tb-brand b{color:var(--red);font-weight:700}
+.pnav{display:flex;gap:4px;flex:1;min-width:max-content}
+.pnav button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:7px;border:0;background:transparent;
+  color:var(--ink2);cursor:pointer;white-space:nowrap;transition:.14s;display:inline-flex;align-items:center;gap:5px}
+.pnav button:hover{background:#f1f1f4;color:#1c1c1f}
+.pnav button.on{background:#1c1c1f;color:#fff;font-weight:600}
+.pnav button i{font-style:normal;font-size:10px;opacity:.55;font-family:var(--font-mono)}
+.pnav button.on i{opacity:.7}
+.panel{display:none}
+.panel.on{display:block}
+.panel iframe{display:block;width:100%;height:calc(100vh - 50px);border:0;background:#f4f4f6}
+@media(max-width:640px){
+  .tb-in{gap:10px;padding:0 12px}
+  .tb-brand{display:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-in">
+    <span class="tb-brand">燕云 · <b>资料类</b></span>
+    <nav class="pnav" id="pnav">
+      <button data-page="shihua" class="on">诗话·别录 <i>402</i></button>
+      <button data-page="lihen">离恨天书社 <i>33</i></button>
+      <button data-page="fuyao">扶摇录 <i>18</i></button>
+    </nav>
+  </div>
+</div>
+
+<section class="panel on" data-panel="shihua"><iframe data-src="pages/shihua.html" title="诗话·别录 402 篇"></iframe></section>
+<section class="panel" data-panel="lihen"><iframe data-src="pages/lihen.html" title="离恨天书社 33 篇" loading="lazy"></iframe></section>
+<section class="panel" data-panel="fuyao"><iframe data-src="pages/fuyao.html" title="扶摇录 十八档" loading="lazy"></iframe></section>
+
+<script>
+var PAGE_KEY = 'yanyun.ziliao.page.v1';
+var TITLES = {
+  shihua: '诗话·别录 · 全 402 篇',
+  lihen: '离恨天书社 · 33 篇作品',
+  fuyao: '扶摇录 · 十八档'
+};
+function goPage(name, remember){
+  var panel = document.querySelector('.panel[data-panel="' + name + '"]');
+  if(!panel) return;
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p === panel); });
+  document.querySelectorAll('#pnav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-page') === name); });
+  var f = panel.querySelector('iframe');
+  if(f && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+  if(remember !== false){ try{ localStorage.setItem(PAGE_KEY, name); }catch(e){} }
+  document.title = TITLES[name] || document.title;
+  window.scrollTo(0, 0);
+}
+document.getElementById('pnav').addEventListener('click', function(e){
+  var b = e.target.closest('[data-page]');
+  if(b) goPage(b.getAttribute('data-page'));
+});
+try{
+  var last = localStorage.getItem(PAGE_KEY);
+  if(last && document.querySelector('.panel[data-panel="' + last + '"]')) goPage(last, false);
+  else goPage('shihua', false);
+}catch(e){ goPage('shihua', false); }
+</script>
+</body>
+</html>
