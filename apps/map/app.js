@@ -49,6 +49,23 @@
       /* 隐私模式下忽略 */
     }
   }
+  // 本地 7777 服务在时把界碑正文同步写回 data.js；线上静态站无此接口，静默跳过。
+  let persistWarned = false;
+  function autoPersist(id, text) {
+    try {
+      fetch("/api/map/jiebei-text", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: id, text: text }),
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) jbSetState(id, "✓ 已自动保存（含数据文件）");
+      }).catch(function () {
+        if (!persistWarned) { persistWarned = true; jbSetState(id, "✓ 已保存到本机浏览器"); }
+      });
+    } catch (e) {
+      if (!persistWarned) { persistWarned = true; jbSetState(id, "✓ 已保存到本机浏览器"); }
+    }
+  }
   function normalizeLevels(raw) {
     const ok = function (x) { const n = Number(x); return n === 2 || n === 3 || n === 4 ? n : 0; };
     const maps = {};
@@ -976,8 +993,8 @@
       return "<p>" + esc(p) + "</p>";
     }).join("");
     let html = headHtml(j.name, path.map(function (n) { return n.obj.name; }).join(" / ") + " · No." + j.sort + " · 界碑文案", "jiebei", j.id, j.note);
-    html += '<div class="section-title">界碑文案</div>';
-    html += '<div class="jiebei-text">' + (paras || '<span class="empty-note">该界碑暂未收录文案。</span>') + "</div>";
+    html += '<div class="section-title jb-title">界碑文案 <span class="jb-actions"><button type="button" class="jb-edit-btn" data-jedit="' + esc(j.id) + '">✎ 改正文</button><span class="jb-save-state" data-jbstate="' + esc(j.id) + '"></span></span></div>';
+    html += '<div class="jiebei-text" data-jbtext="' + esc(j.id) + '">' + (paras || '<span class="empty-note">该界碑暂未收录文案。</span>') + "</div>";
     html += sectionForBooks("博物志 · 山川", bwz, "jiebei", j.id);
     html += sectionForBooks("博物志 · 地理志", geo, "jiebei", j.id);
     html += sectionForBooks("博物志 · 游记", you, "jiebei", j.id);
@@ -1109,6 +1126,48 @@
     document.getElementById("content").scrollTop = 0;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  /* ---------- 界碑正文：详情面板内联编辑 + 输入自动保存 ---------- */
+  let jbEditing = null; // 当前正在编辑的界碑 id
+  function jbSetState(id, text) {
+    const el = document.querySelector('[data-jbstate="' + id + '"]');
+    if (el) el.textContent = text || "";
+  }
+  function enterJiebeiEdit(id) {
+    const j = get("jiebei", id);
+    if (!j) return;
+    if (jbEditing && jbEditing !== id) finishJiebeiEdit(jbEditing, true);
+    jbEditing = id;
+    const box = document.querySelector('[data-jbtext="' + id + '"]');
+    if (!box) return;
+    const btn = document.querySelector('[data-jedit="' + id + '"]');
+    if (btn) btn.textContent = "✓ 完成";
+    box.classList.add("editing");
+    box.innerHTML = '<textarea class="jb-input" data-jbinput="' + esc(id) + '" spellcheck="false" placeholder="在这里修改界碑正文，改完自动保存…">' + esc(j.text || "") + "</textarea>";
+    jbSetState(id, "输入即自动保存");
+    const ta = box.querySelector("textarea");
+    if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  }
+  function finishJiebeiEdit(id, silent) {
+    if (!id) return;
+    const box = document.querySelector('[data-jbtext="' + id + '"]');
+    const ta = box && box.querySelector("textarea");
+    const j = get("jiebei", id);
+    if (ta && j) {
+      const val = ta.value;
+      const e = Object.assign({}, edit(id), { text: val });
+      edits[id] = e;
+      j.text = val;
+      j.empty = !val.trim();
+      saveLocal();
+      autoPersist(id, val);
+    }
+    if (jbEditing === id) jbEditing = null;
+    if (!silent) {
+      renderView();
+      toast("界碑正文已保存");
+    }
+  }
+
   function doEdit(type, id) {
     const obj = get(type, id);
     if (!obj) return;
@@ -1729,10 +1788,20 @@
         : "「" + nameOf(m) + "」已跟随全局 " + levels.global + " 级");
       return;
     }
+    const jbBtn = e.target.closest("[data-jedit]");
+    if (jbBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const jid = jbBtn.getAttribute("data-jedit");
+      if (jbEditing === jid) finishJiebeiEdit(jid);
+      else enterJiebeiEdit(jid);
+      return;
+    }
     const act = e.target.closest("[data-act]");
     if (act) {
       e.preventDefault();
       e.stopPropagation();
+      if (jbEditing) finishJiebeiEdit(jbEditing, true);
       const type = act.getAttribute("data-type");
       const id = act.getAttribute("data-id");
       const action = act.getAttribute("data-act");
@@ -1915,7 +1984,28 @@
       else pickCtx.sel.delete(pick.getAttribute("data-pick"));
     }
   });
+  let jbSaveTimer = null;
   document.addEventListener("input", function (e) {
+    const jbInput = e.target.closest && e.target.closest("[data-jbinput]");
+    if (jbInput) {
+      const id = jbInput.getAttribute("data-jbinput");
+      const j = get("jiebei", id);
+      jbSetState(id, "保存中…");
+      clearTimeout(jbSaveTimer);
+      jbSaveTimer = setTimeout(function () {
+        const val = jbInput.value;
+        if (j) {
+          const ed = Object.assign({}, edit(id), { text: val });
+          edits[id] = ed;
+          j.text = val;
+          j.empty = !val.trim();
+          saveLocal();
+          autoPersist(id, val);
+        }
+        jbSetState(id, "✓ 已自动保存");
+      }, 450);
+      return;
+    }
     if (!e.target.closest("[data-pick-filter]") || !pickCtx) return;
     pickCtx.filter = e.target.value;
     const box = document.getElementById("pick-list");
