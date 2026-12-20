@@ -421,7 +421,10 @@ G('南吕相和','26.9.24 – 今','#C0563F',true,[
     U('2.9.5A','2026.11.6','人间浮幻｜哀乐何情','https://www.yysls.cn/news/update/20261106/40412_1318985.html')
   ]),
   V('清秋乐游原',[
-    U('2.9.5B','2026.11.27','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261127/40412_1321209.html')
+    U('2.9.5B','2026.11.27','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261127/40412_1321209.html'),
+    U('2.9.5B','2026.12.4','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261203/40412_1322019.html'),
+    U('2.9.5C','2026.12.11','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261211/40412_1322683.html'),
+    U('2.9.5C','2026.12.18','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261218/40412_1323317.html')
   ])
 ]),
 ];
@@ -678,15 +681,22 @@ document.getElementById('btnMReset').addEventListener('click',function(){
   MAPS=clone(MAP_DEFAULT);armedM=false;this.textContent='恢复默认主题';clearM();saveM();renderThemes();mmsg('已恢复默认地图主题');
 });
 DATA=load()||clone(DEFAULT);
-// 迁移：本地已有旧数据时补入 2.9.5B「清秋乐游原」公告（按公告链接判重，避免重复添加）
+// 迁移：本地已有旧数据时补入「清秋乐游原」系列公告（按公告链接判重，避免重复添加）
 (function(){
-  const LINK='https://www.yysls.cn/news/update/20261127/40412_1321209.html';
-  if(DATA.some(g=>g.vs.some(v=>v.u.some(u=>u.l===LINK))))return;
+  const ADD=[
+    ['2.9.5B','2026.11.27','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261127/40412_1321209.html'],
+    ['2.9.5B','2026.12.4','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261203/40412_1322019.html'],
+    ['2.9.5C','2026.12.11','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261211/40412_1322683.html'],
+    ['2.9.5C','2026.12.18','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261218/40412_1323317.html']
+  ];
+  const has=u=>DATA.some(g=>g.vs.some(v=>v.u.some(x=>x.l===u[3])));
+  const todo=ADD.filter(u=>!has(u));
+  if(!todo.length)return;
   let g=DATA.find(x=>x.n==='南吕相和')||DATA[DATA.length-1];
   if(!g)return;
   let v=g.vs.find(x=>x.n==='清秋乐游原');
   if(!v){v=V('清秋乐游原',[],'');g.vs.push(v)}
-  v.u.push(U('2.9.5B','2026.11.27','秋风霁日｜相伴远游',LINK));
+  todo.forEach(u=>v.u.push(U(u[0],u[1],u[2],u[3])));
   save();
 })();
 selG=DATA.length?DATA[DATA.length-1].id:null;
