@@ -423,8 +423,7 @@ G('南吕相和','26.9.24 – 今','#C0563F',true,[
   V('清秋乐游原',[
     U('2.9.5B','2026.11.27','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261127/40412_1321209.html'),
     U('2.9.5B','2026.12.4','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261203/40412_1322019.html'),
-    U('2.9.5C','2026.12.11','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261211/40412_1322683.html'),
-    U('2.9.5C','2026.12.18','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261218/40412_1323317.html')
+    U('2.9.5C','2026.12.11','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261211/40412_1322683.html')
   ])
 ]),
 ];
@@ -681,23 +680,31 @@ document.getElementById('btnMReset').addEventListener('click',function(){
   MAPS=clone(MAP_DEFAULT);armedM=false;this.textContent='恢复默认主题';clearM();saveM();renderThemes();mmsg('已恢复默认地图主题');
 });
 DATA=load()||clone(DEFAULT);
-// 迁移：本地已有旧数据时补入「清秋乐游原」系列公告（按公告链接判重，避免重复添加）
+// 一次性迁移：清除与 12.11 重复的 12.18「双燕来归」，并补入「清秋乐游原」早期公告。
+// 完成后写标记，之后完全尊重用户自己的增删改，不再自动补回或覆盖。
 (function(){
+  const FIX='yy16s_tl_fix_dup_v1';
+  let done=false; try{done=localStorage.getItem(FIX)==='1'}catch(e){}
+  if(done)return;
+  const DUP='https://www.yysls.cn/news/update/20261218/40412_1323317.html';
+  DATA.forEach(g=>g.vs.forEach(v=>{v.u=v.u.filter(x=>x.l!==DUP)}));
   const ADD=[
     ['2.9.5B','2026.11.27','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261127/40412_1321209.html'],
     ['2.9.5B','2026.12.4','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261203/40412_1322019.html'],
-    ['2.9.5C','2026.12.11','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261211/40412_1322683.html'],
-    ['2.9.5C','2026.12.18','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261218/40412_1323317.html']
+    ['2.9.5C','2026.12.11','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261211/40412_1322683.html']
   ];
   const has=u=>DATA.some(g=>g.vs.some(v=>v.u.some(x=>x.l===u[3])));
   const todo=ADD.filter(u=>!has(u));
-  if(!todo.length)return;
-  let g=DATA.find(x=>x.n==='南吕相和')||DATA[DATA.length-1];
-  if(!g)return;
-  let v=g.vs.find(x=>x.n==='清秋乐游原');
-  if(!v){v=V('清秋乐游原',[],'');g.vs.push(v)}
-  todo.forEach(u=>v.u.push(U(u[0],u[1],u[2],u[3])));
+  if(todo.length){
+    let g=DATA.find(x=>x.n==='南吕相和')||DATA[DATA.length-1];
+    if(g){
+      let v=g.vs.find(x=>x.n==='清秋乐游原');
+      if(!v){v=V('清秋乐游原',[],'');g.vs.push(v)}
+      todo.forEach(u=>v.u.push(U(u[0],u[1],u[2],u[3])));
+    }
+  }
   save();
+  try{localStorage.setItem(FIX,'1')}catch(e){}
 })();
 selG=DATA.length?DATA[DATA.length-1].id:null;
 renderOrderUI();normalizeSel();render();
