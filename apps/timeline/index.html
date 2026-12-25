@@ -424,6 +424,9 @@ G('南吕相和','26.9.24 – 今','#C0563F',true,[
     U('2.9.5B','2026.11.27','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261127/40412_1321209.html'),
     U('2.9.5B','2026.12.4','秋风霁日｜相伴远游','https://www.yysls.cn/news/update/20261203/40412_1322019.html'),
     U('2.9.5C','2026.12.11','双燕来归｜卿约佳期','https://www.yysls.cn/news/update/20261211/40412_1322683.html')
+  ]),
+  V('惊梦夜泊舟',[
+    U('3.0.0','2026.12.25','青枫浦上｜幽人未眠','https://www.yysls.cn/news/update/20261225/40412_1323992.html')
   ])
 ]),
 ];
@@ -705,6 +708,24 @@ DATA=load()||clone(DEFAULT);
   }
   save();
   try{localStorage.setItem(FIX,'1')}catch(e){}
+})();
+// 一次性迁移：补入 3.0.0「惊梦夜泊舟」版本公告，之后不再干预用户增删改
+(function(){
+  const FIX2='yy16s_tl_fix_300_v1';
+  let done2=false; try{done2=localStorage.getItem(FIX2)==='1'}catch(e){}
+  if(done2)return;
+  const U3='https://www.yysls.cn/news/update/20261225/40412_1323992.html';
+  const has3=DATA.some(g=>g.vs.some(v=>v.u.some(x=>x.l===U3)));
+  if(!has3){
+    let g3=DATA.find(x=>x.n==='南吕相和')||DATA[DATA.length-1];
+    if(g3){
+      let v3=g3.vs.find(x=>x.n==='惊梦夜泊舟');
+      if(!v3){v3=V('惊梦夜泊舟',[],'');g3.vs.push(v3)}
+      v3.u.push(U('3.0.0','2026.12.25','青枫浦上｜幽人未眠',U3));
+      save();
+    }
+  }
+  try{localStorage.setItem(FIX2,'1')}catch(e){}
 })();
 selG=DATA.length?DATA[DATA.length-1].id:null;
 renderOrderUI();normalizeSel();render();
